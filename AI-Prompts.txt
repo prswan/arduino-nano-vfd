@@ -41,3 +41,44 @@ This software uses the 14-segment labels defined on the Wiki page https://en.wik
 Add the KenwoodRXDF4 to the VFD-Build-All check build.
 * Copilot Fusion (gpt-6-luna) 2.3 credits
 
+Analog peak band bass filters are attached to the Nano ADC inputs as follows:
+Pin 19 (ADC0) = 6.3KHz,
+pin 20 (ADC1) = 2.5KHz,
+pin 21 (ADC2) = 1KHz,
+pin 22 (ADC3) = 400Hz,
+pin 25 (ADC6) = 160Hz,
+pin 26 (ADC7) = 63Hz.
+The analog input range is 0V to +5V (for configuring the Nano input range).
+1) Create a class & file set "XR1091.h/cpp" with a Read method for reading all 6 analogue inputs into a struct "EqualizerGroup" holding the values for the 6 bands. The ADC read should be polled (no interrupts) but should be done in parallel. Use the Nano library routines, if this is not possible stop and explain why.
+2) Create an AppEngine test application and add it to p_appEngineMenu as description "EQ Test". Extend the existing TestUtils to implement the new test app with the following behavior:
+- TestEQ::Run - When selected, on each call, use XR1091::Read to read the ADC values and output to the StdOut VFD the band currently selected and its value, for example, " 63Hz 1045"
+- TestEQ::onSelect - Enable Run to read the values and display them.
+- TestEQ::onDeSelect - Disable Run.
+- TestEQ::onNextShortPress - Increment to the next band to display, for example Run now displays "400Hz 1022".
+The display output should be 6 characters for the band, a space, 4 characters for the decimal ADC value fitting in the 11 characters of the StdOut VFD.
+* Copilot Fusion (gpt-6-luna) 2.4 credits (stopped)
+
+** I stopped without making changes. The Nano has a single ADC converter with a channel multiplexer, so its Arduino analogRead() routine reads the six inputs sequentially—not in parallel. Achieving simultaneous sampling would require external sampling hardware or a different ADC.**
+
+Analog peak band pass filters are attached to the Nano ADC inputs as follows:
+Pin 19 (ADC0) = 6.3KHz,
+pin 20 (ADC1) = 2.5KHz,
+pin 21 (ADC2) = 1KHz,
+pin 22 (ADC3) = 400Hz,
+pin 25 (ADC6) = 160Hz,
+pin 26 (ADC7) = 63Hz.
+The analog input range is 0V to +5V (for configuring the Nano input range).
+1) Create a class & file set "XR1091.h/cpp" with a Read method for reading one of the analogue band pass values. The ADC read should be polled (no interrupts). Use the Nano library routines, if this is not possible stop and explain why.
+2) Create an AppEngine test application and add it to p_appEngineMenu as description "EQ Test". Extend the existing TestUtils to implement the new test app with the following behavior:
+- TestEQ::Run - When selected, on each call, use XR1091::Read to read the current band ADC values and output to the StdOut VFD the currently selected band name and its value, for example, " 63Hz 1045"
+- TestEQ::onSelect - Enable Run to read the values and display them.
+- TestEQ::onDeSelect - Disable Run.
+- TestEQ::onNextShortPress - Increment to the next band to display, for example Run now displays "400Hz 1022". Loop around at the end of the set.
+The display output should be 6 characters for the band, a space, 4 characters for the decimal ADC value fitting in the 11 characters of the StdOut VFD.
+* Copilot Fusion (gpt-6-luna) 1.2 credits
+
+Update the bandNames table to be located in and printed from PROGMEM.
+* Copilot Fusion (gpt-6-luna) 0.5 credits
+
+Revert that last change to bandNames and retry PROGMEM using printf("\r%4.4u ") followed by print_P for the bandName print direct from PROGMEM. There is no need for %6.6s because the bandNames table is already padded to 6 characters and NULL terminated, so unformatted direct print should work. Stop and explain if you think this won't work.
+* Copilot Fusion (gpt-6-luna) 0.4 credits

@@ -340,3 +340,62 @@ void TestNumberList::onNextShortPress(
         s_displayAllTo = !s_displayAllTo;
     }
 };
+
+
+XR1091Band TestEQ::s_currentBand;
+bool       TestEQ::s_runEnabled;
+
+void TestEQ::Run(
+    Controller* controller
+)
+{
+    if (!s_runEnabled)
+    {
+        return;
+    }
+
+    static const UINT8 bandNames[XR1091BandCount][7] PROGMEM =
+    {
+        "6300Hz",
+        "2500Hz",
+        "1000Hz",
+        " 400Hz",
+        " 160Hz",
+        "  63Hz"
+    };
+
+    UINT16 value = XR1091::Read(s_currentBand);
+
+    controller->stdOut->printf("\r%4.4u ", value);
+
+    controller->stdOut->print_P(controller->stdOutVfd,
+                                controller->stdOutRegionId,
+                                bandNames[s_currentBand]);
+}
+
+void TestEQ::onSelect(
+    Controller* controller
+)
+{
+    s_currentBand = XR1091Band6300Hz;
+    s_runEnabled = true;
+
+    controller->stdOut->printf("\f");
+}
+
+void TestEQ::onDeSelect(
+    Controller* controller
+)
+{
+    (void) controller;
+    s_runEnabled = false;
+}
+
+void TestEQ::onNextShortPress(
+    Controller* controller
+)
+{
+    (void) controller;
+
+    s_currentBand = (XR1091Band) ((s_currentBand + 1) % XR1091BandCount);
+}

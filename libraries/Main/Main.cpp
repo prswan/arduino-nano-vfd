@@ -93,17 +93,18 @@ Step 1
 static const AppEngineMenu p_appEngineMenu[] PROGMEM =
 {
 //   "1234567"
-    {"Pin On ", NULL,         PinOn::onSelect,           NULL, NULL,                              NULL},
-    {"LayFind", NULL,         LayoutFinder::onSelect,    NULL, LayoutFinder::onNextShortPress,    LayoutFinder::onNextLongPress},
-    {"Seg On ", NULL,         SegOn::onSelect,           NULL, NULL,                              NULL},
-    {"ASCII  ", NULL,         TestAscii::onSelect,       NULL, TestAscii::onNextShortPress,       NULL},
-    {"Symbol ", NULL,         TestSymbol::onSelect,      NULL, TestSymbol::onNextShortPress,      NULL},
-    {"Bar    ", TestBar::run, TestBar::onSelect,         NULL, TestBar::onNextShortPress,         TestBar::onNextLongPress},
-    {"List   ", NULL,         TestNumberList::onSelect,  NULL, TestNumberList::onNextShortPress,  NULL},
-    {"Manu   ", NULL,         Manufacturer::onSelect,    NULL, Manufacturer::onNextShortPress,    NULL},
-    {"Perf   ", NULL,         Performance::onSelect,     NULL, Performance::onNextShortPress ,    NULL},
-    {"FreeMem", NULL,         Memory::onSelect,          NULL, Memory::onNextShortPress ,         NULL},
-    {"Demo   ", Demo::run,    Demo::onSelect,            NULL, Demo::onNextShortPress,            Demo::onNextLongPress},
+    {"Pin On ", NULL,         PinOn::onSelect,           NULL,                NULL,                              NULL},
+    {"LayFind", NULL,         LayoutFinder::onSelect,    NULL,                LayoutFinder::onNextShortPress,    LayoutFinder::onNextLongPress},
+    {"Seg On ", NULL,         SegOn::onSelect,           NULL,                NULL,                              NULL},
+    {"ASCII  ", NULL,         TestAscii::onSelect,       NULL,                TestAscii::onNextShortPress,       NULL},
+    {"Symbol ", NULL,         TestSymbol::onSelect,      NULL,                TestSymbol::onNextShortPress,      NULL},
+    {"Bar    ", TestBar::run, TestBar::onSelect,         NULL,                TestBar::onNextShortPress,         TestBar::onNextLongPress},
+    {"List   ", NULL,         TestNumberList::onSelect,  NULL,                TestNumberList::onNextShortPress,  NULL},
+    {"Manu   ", NULL,         Manufacturer::onSelect,    NULL,                Manufacturer::onNextShortPress,    NULL},
+    {"Perf   ", NULL,         Performance::onSelect,     NULL,                Performance::onNextShortPress ,    NULL},
+    {"FreeMem", NULL,         Memory::onSelect,          NULL,                Memory::onNextShortPress ,         NULL},
+    {"EQ Test", TestEQ::Run,  TestEQ::onSelect,          TestEQ::onDeSelect,  TestEQ::onNextShortPress,          NULL},
+    {"Demo   ", Demo::run,    Demo::onSelect,            NULL,                Demo::onNextShortPress,            Demo::onNextLongPress},
     {0}
 };
 

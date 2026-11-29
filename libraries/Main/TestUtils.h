@@ -26,6 +26,7 @@
 #define TestUtils_h
 
 #include "Controller.h"
+#include "XR1091.h"
 
 //
 // Turn on all the segments
@@ -197,6 +198,35 @@ class TestNumberList
 
         static UINT8 s_currentNumber;
         static bool  s_displayAllTo;
+};
+
+//
+// Read the analog peak band-pass filter values
+//
+class TestEQ
+{
+    public:
+
+        static void Run(
+            Controller* controller
+        );
+
+        static void onSelect(
+            Controller* controller
+        );
+
+        static void onDeSelect(
+            Controller* controller
+        );
+
+        static void onNextShortPress(
+            Controller* controller
+        );
+
+    private:
+
+        static XR1091Band s_currentBand;
+        static bool       s_runEnabled;
 };
 
 #endif
