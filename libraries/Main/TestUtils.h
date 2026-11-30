@@ -229,4 +229,21 @@ class TestEQ
         static bool       s_runEnabled;
 };
 
+//
+// Read the AHT10 I2C temperature & humidity sensor
+//
+class TestAHT10
+{
+    public:
+
+        static void onSelect(
+            Controller* controller
+        );
+
+        // Each press reads the sensor and prints "00C 00RH" or "FAIL"
+        static void onNextShortPress(
+            Controller* controller
+        );
+};
+
 #endif

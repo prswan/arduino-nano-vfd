@@ -82,3 +82,8 @@ Update the bandNames table to be located in and printed from PROGMEM.
 
 Revert that last change to bandNames and retry PROGMEM using printf("\r%4.4u ") followed by print_P for the bandName print direct from PROGMEM. There is no need for %6.6s because the bandNames table is already padded to 6 characters and NULL terminated, so unformatted direct print should work. Stop and explain if you think this won't work.
 * Copilot Fusion (gpt-6-luna) 0.4 credits
+
+An AHT10 Temperature and humidity sensor is attached to the Arduino NANO I2C bus. The datasheet is attached. 
+1) Write an "AHT10Driver" using the built in Arduino library I2C support in non-interrupt (polling) mode to return the temperature in Centegrade and %RH. The I2C interface can be lightly code abstracted in a I2C wrapper for the AHT10Driver to use. If possible, no response from the device should timeout after 10s & return a failure indication. Stop and explain if this is not possible.
+2) Write a TestUtils p_appEngineMenu application "AHT10" that OnNextShortPress reads and outputs the values to the StdOut VFD in the decimal form "00C 00RH" or "FAIL" if the I2C transaction failed/timed out.
+* Claude Code Opus 5.5 Medium

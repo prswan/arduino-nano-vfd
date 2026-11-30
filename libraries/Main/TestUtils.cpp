@@ -26,6 +26,7 @@
 #include "Symbol.h"
 #include "Bar.h"
 #include "NumberList.h"
+#include "AHT10Driver.h"
 
 //
 // Source: https://github.com/mpflaga/Arduino-MemoryFree, Commit Hash: 0083982
@@ -398,4 +399,40 @@ void TestEQ::onNextShortPress(
     (void) controller;
 
     s_currentBand = (XR1091Band) ((s_currentBand + 1) % XR1091BandCount);
+}
+
+
+void TestAHT10::onSelect(
+    Controller* controller
+)
+{
+    controller->stdOut->printf("\f");
+}
+
+// Round tenths to the nearest whole number, symmetric about zero
+static INT16 roundDeci(
+    INT16 deci
+)
+{
+    return (deci >= 0) ? ((deci + 5) / 10) : ((deci - 5) / 10);
+}
+
+void TestAHT10::onNextShortPress(
+    Controller* controller
+)
+{
+    INT16  temperatureDeciC;
+    UINT16 humidityDeciPercent;
+
+    // Blocks for ~80ms normally, up to AHT10Driver::s_timeoutMs on a fault.
+    if (AHT10Driver::read(&temperatureDeciC, &humidityDeciPercent))
+    {
+        controller->stdOut->printf("\r%2.2dC %2.2uRH",
+                                   roundDeci(temperatureDeciC),
+                                   (UINT16) ((humidityDeciPercent + 5) / 10));
+    }
+    else
+    {
+        controller->stdOut->printf("\fFAIL");
+    }
 }

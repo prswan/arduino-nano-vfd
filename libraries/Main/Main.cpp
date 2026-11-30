@@ -104,6 +104,7 @@ static const AppEngineMenu p_appEngineMenu[] PROGMEM =
     {"Perf   ", NULL,         Performance::onSelect,     NULL,                Performance::onNextShortPress ,    NULL},
     {"FreeMem", NULL,         Memory::onSelect,          NULL,                Memory::onNextShortPress ,         NULL},
     {"EQ Test", TestEQ::Run,  TestEQ::onSelect,          TestEQ::onDeSelect,  TestEQ::onNextShortPress,          NULL},
+    {"AHT10  ", NULL,         TestAHT10::onSelect,       NULL,                TestAHT10::onNextShortPress,       NULL},
     {"Demo   ", Demo::run,    Demo::onSelect,            NULL,                Demo::onNextShortPress,            Demo::onNextLongPress},
     {0}
 };
