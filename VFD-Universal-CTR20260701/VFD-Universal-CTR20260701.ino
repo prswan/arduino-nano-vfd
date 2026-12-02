@@ -34,6 +34,9 @@
 #include "Char7Seg.h"
 #include "Char14Seg.h"
 
+#include "KronosSystem55Pinout.h"
+#include "KronosSystem55Layout.h"
+
 #include "PanasonicSABT330Pinout.h"
 #include "PanasonicSABT330Layout.h"
 
@@ -62,11 +65,14 @@ void setup() {
   controller.buttons = new Buttons(CONTROLLER_PIN_NEXT, 
                                    CONTROLLER_PIN_SELECT);
 
-  controller.regionSubTypeMap[0].subChar = RegionSubTypeChar14Seg;
-  controller.regionSubTypeMap[0].ichar = new Char14Seg();
+  controller.regionSubTypeMap[0].subChar = RegionSubTypeChar5x7Dot;
+  controller.regionSubTypeMap[0].ichar = new Char5x7Dot();
 
-  controller.regionSubTypeMap[1].subChar = RegionSubTypeChar7Seg;
-  controller.regionSubTypeMap[1].ichar = new Char7Seg();
+  controller.regionSubTypeMap[1].subChar = RegionSubTypeChar14Seg;
+  controller.regionSubTypeMap[1].ichar = new Char14Seg();
+
+  controller.regionSubTypeMap[2].subChar = RegionSubTypeChar7Seg;
+  controller.regionSubTypeMap[2].ichar = new Char7Seg();
 
   IVfdPinout *vfdPinout0 = new PanasonicSABT330Pinout();
   IVfdLayout *vfdLayout0 = new PanasonicSABT330Layout();
@@ -80,11 +86,17 @@ void setup() {
   IVfdPinout *vfdPinout3 = new JvcXVM565Pinout();
   IVfdLayout *vfdLayout3 = new JvcXVM565Layout();
 
+  IVfdPinout *vfdPinout4 = new KronosSystem55Pinout();
+  IVfdLayout *vfdLayout4 = new KronosSystem55Layout();
+
   ShiftRegisterBitMap *bitMap0 = new ShiftRegisterBitMap(vfdPinout0, 
                                                          vfdPinout1);
 
   ShiftRegisterBitMap *bitMap1 = new ShiftRegisterBitMap(vfdPinout2, 
                                                          vfdPinout3);
+
+  ShiftRegisterBitMap *bitMap2 = new ShiftRegisterBitMap(vfdPinout4,
+                                                         NULL);
 
   controller.vfd[0][0].layout  = vfdLayout0;
   controller.vfd[0][0].display = bitMap0->getDisplay(0);
@@ -98,10 +110,14 @@ void setup() {
   controller.vfd[1][1].layout  = vfdLayout3;
   controller.vfd[1][1].display = bitMap1->getDisplay(1);
 
+  controller.vfd[2][0].layout  = vfdLayout4;
+  controller.vfd[2][0].display = bitMap2->getDisplay(0);
+
   controller.isShiftRegister = true;
 
-  controller.sys.sr.bitMap[0] = bitMap0; // Port Address 0, PL1
-  controller.sys.sr.bitMap[1] = bitMap1; // Port Address 1, PL2
+  controller.sys.sr.bitMap[0] = bitMap2; // Port Address 0, PL1
+  controller.sys.sr.bitMap[1] = bitMap0; // Port Address 1, PL2
+  controller.sys.sr.bitMap[3] = bitMap1; // Port Address 3, PL4
 
   controller.sys.sr.scan = new ShiftRegisterScan(controller.muxSpi, 
                                                  &(controller.sys.sr.bitMap[0]), 
@@ -113,8 +129,8 @@ void setup() {
   controller.stdOutVfd = &controller.vfd[0][1]; // 13 digit HD-A2
   controller.stdOutRegionId = 0;
 
-  controller.uutVfd = &controller.vfd[1][1]; // XV-M565  UUT
-  controller.uutRegionId = 1;
+  controller.uutVfd = &controller.vfd[2][0]; // Kronos UUT
+  controller.uutRegionId = 0;
 }
 
 void loop() {
