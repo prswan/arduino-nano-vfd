@@ -55,33 +55,33 @@
 //
 static const PinMap s_pinMapGrid[] PROGMEM =
 {
-    {0, 0},
-    // pin, bit (OUT-1)
-    {19, (29-1)}, // G1
-    {17, (31-1)}, // G2
-    {15, (30-1)}, // G3
-    {12, (28-1)}, // G4
-    { 9, (26-1)}, // G5
-    { 5, ( 9-1)}, // G6
+    {0}, // pinMap[0] is not used
+    // bit (OUT-1)
+    {(29-1)}, // pin 19 - G1
+    {(31-1)}, // pin 17 - G2
+    {(30-1)}, // pin 15 - G3
+    {(28-1)}, // pin 12 - G4
+    {(26-1)}, // pin  9 - G5
+    {( 9-1)}, // pin  5 - G6
 };
 
 // The service manual layout diagram showed the 7-seg pinout but not the symbols.
 static const PinMap s_pinMapSegment[] PROGMEM =
 {
-    {0, 0},
-    // pin, bit (OUT-1)
-    { 3, (10-1)}, // S1  - a
-    { 4, (23-1)}, // S2  - b
-    { 6, ( 8-1)}, // S3  - c
-    { 7, (25-1)}, // S4  - d
-    { 8, ( 7-1)}, // S5  - e
-    {10, (27-1)}, // S6  - f
-    {11, ( 5-1)}, // S7  - g
-    {13, ( 4-1)}, // S8  - h
-    {14, ( 3-1)}, // S9  - i
-    {16, ( 2-1)}, // S10 - j
-    {18, (32-1)}, // S11 - k
-    {20, ( 1-1)}, // S12 - l
+    {0}, // pinMap[0] is not used
+    // bit (OUT-1)
+    {(10-1)}, // pin  3 - S1  - a
+    {(23-1)}, // pin  4 - S2  - b
+    {( 8-1)}, // pin  6 - S3  - c
+    {(25-1)}, // pin  7 - S4  - d
+    {( 7-1)}, // pin  8 - S5  - e
+    {(27-1)}, // pin 10 - S6  - f
+    {( 5-1)}, // pin 11 - S7  - g
+    {( 4-1)}, // pin 13 - S8  - h
+    {( 3-1)}, // pin 14 - S9  - i
+    {( 2-1)}, // pin 16 - S10 - j
+    {(32-1)}, // pin 18 - S11 - k
+    {( 1-1)}, // pin 20 - S12 - l
 };
 
 //

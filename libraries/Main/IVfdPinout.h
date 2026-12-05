@@ -84,10 +84,14 @@ typedef struct _PinoutProperties
 //
 // This maps the display pin to the driver IC register bit.
 //
-// There are two translations encompassed:
-// pin - The physical VFD pin number, 1..n
-// bit - The driver IC register bit connected to the physical VFD pin number
+// The array index is the grid (G1..Gx) or segment (S1..Sx) pin number,
+// pinMap[0] is not used.
+//
+// bit - The driver IC register bit connected to the VFD pin
 //       0..7, 0 - low, shift first, 7 - high, shift last.
+//
+// The physical VFD pin number is only noted in the pinout comments.
+// It was never used by the code so isn't stored, to save Flash.
 //
 // The prototype VFD driver Verboard is 1 driver IC of 32-bits (4 bytes).
 // The production VFD driver PCB is up to 3 chained driver IC's making 96-bits (12 bytes).
@@ -99,10 +103,11 @@ typedef struct _PinoutProperties
 //
 typedef struct _PinMap
 {
-    UINT8 pin;
     UINT8 bit;
 
 } PinMap;
+
+static_assert(sizeof(PinMap) == 1, "PinMap must use 1 byte");
 
 //
 // Interface for the data container class holding the characteristics of the VFD.
