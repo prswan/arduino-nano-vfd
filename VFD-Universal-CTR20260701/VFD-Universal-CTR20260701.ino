@@ -49,6 +49,9 @@
 #include "JvcXVM565Pinout.h"
 #include "JvcXVM565Layout.h"
 
+#include "KenwoodRXDF4Pinout.h"
+#include "KenwoodRXDF4Layout.h"
+
 // Controller Digital pin mappings
 #define CONTROLLER_PIN_NEXT   (2)
 #define CONTROLLER_PIN_SELECT (3)
@@ -89,6 +92,9 @@ void setup() {
   IVfdPinout *vfdPinout4 = new KronosSystem55Pinout();
   IVfdLayout *vfdLayout4 = new KronosSystem55Layout();
 
+  IVfdPinout *vfdPinout5 = new KenwoodRXDF4Pinout();
+  IVfdLayout *vfdLayout5 = new KenwoodRXDF4Layout();
+
   ShiftRegisterBitMap *bitMap0 = new ShiftRegisterBitMap(vfdPinout0, 
                                                          vfdPinout1);
 
@@ -96,6 +102,9 @@ void setup() {
                                                          vfdPinout3);
 
   ShiftRegisterBitMap *bitMap2 = new ShiftRegisterBitMap(vfdPinout4,
+                                                         NULL);
+
+  ShiftRegisterBitMap *bitMap3 = new ShiftRegisterBitMap(vfdPinout5,
                                                          NULL);
 
   controller.vfd[0][0].layout  = vfdLayout0;
@@ -113,11 +122,16 @@ void setup() {
   controller.vfd[2][0].layout  = vfdLayout4;
   controller.vfd[2][0].display = bitMap2->getDisplay(0);
 
+  controller.vfd[3][0].layout  = vfdLayout5;
+  controller.vfd[3][0].display = bitMap3->getDisplay(0);
+
   controller.isShiftRegister = true;
 
-  controller.sys.sr.bitMap[0] = bitMap2; // Port Address 0, PL1
+  // The order is changed frequently due to cable routing
+  controller.sys.sr.bitMap[0] = bitMap3; // Port Address 0, PL1
   controller.sys.sr.bitMap[1] = bitMap0; // Port Address 1, PL2
   controller.sys.sr.bitMap[3] = bitMap1; // Port Address 3, PL4
+  controller.sys.sr.bitMap[4] = bitMap2; // Port Address 4, PL5
 
   controller.sys.sr.scan = new ShiftRegisterScan(controller.muxSpi, 
                                                  &(controller.sys.sr.bitMap[0]), 
@@ -129,7 +143,7 @@ void setup() {
   controller.stdOutVfd = &controller.vfd[0][1]; // 13 digit HD-A2
   controller.stdOutRegionId = 0;
 
-  controller.uutVfd = &controller.vfd[2][0]; // Kronos UUT
+  controller.uutVfd = &controller.vfd[3][0]; // RXD-F4 UUT
   controller.uutRegionId = 0;
 }
 

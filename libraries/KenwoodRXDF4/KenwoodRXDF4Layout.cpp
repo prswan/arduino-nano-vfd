@@ -24,6 +24,23 @@
 //
 #include "KenwoodRXDF4Layout.h"
 
+
+/*
+Data:
+This was a front panel purchase off eBay so no live data, however the service manual lists:
+ - VFIL: 5.1 VAC
+ - Vbb: -28.7 VDC
+
+Insignia NS-R2001 Transformer
+-----------------------------
+ - VFIL @ Controller PCB Input  : 3.89 VAC
+ - VFIL @ Controller PL5 2x 0R  : 3.74 VAC
+ - VFIL @ VFD            2x 0R  : 3.65 VAC
+ Display is dim and uneven, likely VFIL too low, Onkyo 5.7 VAC would be better.
+ VFIL is already less than as is, 0R Fil resistance.
+*/
+
+
 static const UINT8 s_manufacturer[] PROGMEM = "KENWOOD";
 static const UINT8 s_model[]        PROGMEM = "RXD-F4";
 
@@ -58,68 +75,73 @@ static const SegmentGroupSymbol s_segmentGroupSymbol[] PROGMEM =
     // sym,                 instance, pinG, pinS
     {SymText_PRESENCE,      0,        1,    34}, // row 1
     {SymText_NB,            0,        2,    34},
-    {SymText_DISC_ALL,      0,        3,    34},
-    {SymArrowHeadDown,      0,        4,    35},
-    {SymCircle,             0,        4,    36},
-    {SymArrowHeadDown,      1,        5,    35},
-    {SymCircle,             1,        5,    36},
-    {SymArrowHeadDown,      2,        6,    34},
-    {SymCircle,             2,        6,    37},
+    {SymPlayForward,        0,        2,    35},
+    {SymPause,              0,        2,    36},
+    {SymText_DISC,          0,        3,    34},
+    {SymText_ALL,           0,        3,    35},
+    {SymArrowHeadDown,      0,        4,    35}, // TODO: NumberList marker
+    {SymArrowHeadDown,      1,        5,    35}, // TODO: NumberList marker
+    {SymArrowHeadDown,      2,        5,    34}, // TODO: NumberList marker
+    {SymText_A_B,           0,        6,    35},
     {SymBox,                0,        6,    36},
     {SymBox,                1,        6,    34},
-    {SymText_A,             0,        6,    35},
-    {SymText_B,             0,        6,    35},
     {SymText_LLC,           0,        7,    36},
 
-    {SymText_SURROUND,      0,        1,    35}, // row 2
-    {SymArrowHeadForward,   0,        2,    35},
-    {SymPause,              0,        2,    36},
-    {SymText_REPEAT,        0,        3,    32},
-    {SymText_MEMO,          0,        4,    30},
-    {SymText_TUNED,         0,        5,    40},
-    {SymArrowHeadReverse,   0,        6,    37},
-    {SymArrowHeadForward,   1,        6,    38},
-    {SymArrowHeadReverse,   1,        6,    39},
-    {SymArrowHeadForward,   2,        6,    40},
+    {SymText_REPEAT,        0,        3,    32}, // row 2
+    {SymCircle,             0,        4,    36}, // TODO: NumberList highlight
+    {SymCircle,             1,        5,    36}, // TODO: NumberList highlight
+    {SymCircle,             2,        5,    37}, // TODO: NumberList highlight
     {SymText_ECHO,          0,        7,    37},
 
-    {SymText_3_STEREO,      0,        1,    36}, // row 3
+    {SymText_SURROUND,      0,        1,    35}, // row 3
     {SymText_PGM,           0,        2,    38},
-    {SymText_RND,           0,        3,    24},
-    {SymText_AUTO,          0,        4,    29},
-    {SymText_ST,            0,        5,    32},
-    {SymText_PROGRAM,       0,        6,    31},
-    {SymRepeat,             0,        6,    29},
-    {SymCircle,             3,        6,    31},
-    {SymVerticalLine,       0,        6,    30},
-    {SymVerticalLine,       1,        6,    32},
-    {SymArrowHeadReverse,   2,        6,    33},
-    {SymText_EQ_ON,         0,        2,    39}, // row 4
-    {SymText_MUTING,        0,        3,    23},
-    {SymText_SLEEP,         0,        6,    33},
+    {SymText_OTE,           0,        2,    37},
+    {SymText_RANDOM,        0,        3,    24},
+    {SymPlayReverse,        0,        6,    37},
+    {SymPlayForward,        1,        6,    38},
+    {SymPlayReverse,        1,        6,    39},
+    {SymPlayForward,        2,        6,    40},
     {SymText_DOLBY_NR,      0,        7,    40},
+
+    {SymText_3_STEREO,      0,        1,    36}, // row 4
+    {SymText_EQ_ON,         0,        2,    39},
+    {SymText_EDIT,          0,        2,    40},
+    {SymText_MUTING,        0,        3,    23},
+
+    {SymText_MEMO,          0,        4,    30}, // row 5
+    {SymText_TUNED,         0,        5,    40},
+    {SymText_SLEEP,         0,        5,    33},
+    {SymLeftSemiCircle,     0,        6,    33},
+    {SymContinuousPlay,     0,        6,    29}, // TODO: Support agregate symbols
+    {SymRightSemiCircle,    0,        6,    32},
+    {SymRecordDot,          0,        6,    31},
+    {SymPause,              1,        6,    30},
     {SymText_B,             1,        7,    31},
     {SymText_C,             0,        7,    30},
 
-    {SymText_OTE,           0,        2,    37}, // row 5
-    {SymText_EDIT,          0,        2,    40},
-    {SymText_VOL,           0,        3,    13},
+    {SymDotBar,             0,        1,    40}, // row 6, EQ scale, left
+    {SymDotBar,             1,        3,     1}, //        EQ scale, right
+    {SymText_AUTO,          0,        4,    29},
+    {SymText_ST,            0,        5,    32},
+    {SymText_PROG,          0,        5,    31},
     {SymText_1,             0,        5,    30},
     {SymText_2,             0,        5,    29},
-    {SymText_1,             1,        6,    30},
-    {SymText_2,             1,        6,    29},
-    {SymText_AM,            0,        7,    23},
-    {SymText_PM,            0,        7,    21},
-    {SymText_SINGLE,        0,        7,    20},
-    {SymText_TOTAL,         0,        8,    19},
-    {SymColon,              0,        7,     2},
 
-    {SymDotBar,             0,        3,     1}, // volume scale
-    {SymText_1,             1,        7,    20}, // leading "1" indicators
-    {SymText_1,             2,        8,    19},
+    {SymText_SINGLE,        0,        7,    20}, // row 7
+    {SymText_TOTAL,         0,        8,    19},
     {SymText_ms,            0,        8,     4},
+
+    {SymText_AM,            0,        7,    23}, // row 8
+    {SymText_1,             0,        7,    19}, // leading "1" indicators
+    {SymColon,              0,        7,     2},
     {SymText_dB,            0,        8,     3},
+
+    {SymMinus,              0,        7,    22}, // row 9
     {SymText_KHz,           0,        8,     2},
+
+    {SymText_VOL,           0,        3,    13}, // row 10
+    {SymText_PM,            0,        7,    21},
+    {SymDecimalPoint,       0,        7,     1},
     {SymText_MHz,           0,        8,     1}
 };
 
@@ -136,7 +158,7 @@ static const SegmentGroupBar s_segmentGroupBar0[] PROGMEM =
     { false, true,  false,   false,        2, { 3,  6,  9, 12, 15, 18, 21, 24, 27, 30, 33}},
     { false, true,  false,   false,        2, { 2,  5,  8, 11, 14, 17, 20, 23, 26, 29, 32}},
     { false, true,  false,   false,        2, { 1,  4,  7, 10, 13, 16, 19, 22, 25, 28, 31}},
-    { false, true,  false,   false,        3, { 3,  6,  9, 12, 15, 18, 21, 24, 27, 30, 33}}
+    { false, true,  false,   false,        3, { 2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12}}
 };
 
 //
@@ -159,7 +181,7 @@ static const SegmentGroupNumberList s_segmentGroupNumberList0[] PROGMEM =
             // [] {pinG,{value,pinS},...}
             { 4, {{1,39}}},
             { 5, {{2,38}}},
-            { 6, {{3,38}}}
+            { 5, {{3,39}}}
         }
     }
 };
@@ -189,12 +211,12 @@ static const SegmentGroupNumberList s_segmentGroupNumberList1[] PROGMEM =
 static const SegmentGroup14Seg s_segmentGroup14Seg0[] PROGMEM =
 {
 // pinG, { a,  b,  c,  d,  e,  f, g1, g2,  h,  i,  j,  k,  l,  m}
-    { 4, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  4,  3,  5}},
-    { 4, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 18, 17, 19}},
-    { 5, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  4,  3,  5}},
-    { 5, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 18, 17, 19}},
-    { 6, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  4,  3,  5}},
-    { 6, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 18, 17, 19}}
+    { 4, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  5,  3,  4}},
+    { 4, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 19, 17, 18}},
+    { 5, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  5,  3,  4}},
+    { 5, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 19, 17, 18}},
+    { 6, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  5,  3,  4}},
+    { 6, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 19, 17, 18}}
 };
 
 //

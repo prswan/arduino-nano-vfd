@@ -35,6 +35,10 @@
 // The service manual identifies S1..S40 on VFD pins 6..45 and G1..G8
 // on VFD pins 46..53. VFD pins 1..5 and 54..57 are not driver outputs.
 //
+// There is approximately 80mm of glass space and 10+32 drivers left on
+// this V1.20 PCB for another Top mounted VFD.
+//
+
 // Segment pin map
 static const PinMap s_pinMapSegment[] PROGMEM =
 {

@@ -225,7 +225,10 @@ void Demo::runNumberList(
         }
     }
 
-    NumberList::set(vfd, 0, 0, s_displayAllTo, s_currentNumber);
+    NumberList::set(vfd, 0, 0, s_displayAllTo,  s_currentNumber);
+
+    UINT8 reverseCurNum = ARRAYSIZE(SegmentGroupNumberList::grid[0].list) - s_currentNumber;
+    NumberList::set(vfd, 1, 0, !s_displayAllTo, reverseCurNum); // reverse
 };
 
 void Demo::runSymbols(
