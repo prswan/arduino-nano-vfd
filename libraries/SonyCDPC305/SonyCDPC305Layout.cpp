@@ -86,22 +86,22 @@ static const SegmentGroupSymbol s_segmentGroupSymbol[] PROGMEM =
 };
 
 //
-// TODO: There are highlight circles around the numbers not expressed in this struct
-//       Idea: Value, pinS_Value, pinS_Highlight ?
+// Each number has a highlight circle around it, no markers.
 //
+static const NumberListEntry s_numberListEntries[] PROGMEM =
+{
+//   pinG, value, highlight, marker
+    {   5,     9,        10,      0}, // 1
+    {   4,     9,        10,      0}, // 2
+    {   3,     9,        10,      0}, // 3
+    {   2,     9,        10,      0}, // 4
+    {   1,     9,        10,      0}, // 5
+};
+
 static const SegmentGroupNumberList s_segmentGroupNumberList[] PROGMEM =
 {
-    { // numListLen, numCols, numRows, topToBottom
-                  5,       5,       1,       false,
-        {
-            // [] {pinG,{value,pinS},{value,pinS},...}
-            { 5, {{ 1, 9}}},  // grid[0]
-            { 4, {{ 2, 9}}},  // grid[1]
-            { 3, {{ 3, 9}}},  // grid[2]
-            { 2, {{ 4, 9}}},  // grid[3]
-            { 1, {{ 5, 9}}},  // grid[4]
-        }
-    }
+    // numListLen, numCols, numRows, topToBottom, highlights, markers, entries
+    {           5,       5,       1,       false,       true,   false, s_numberListEntries}
 };
 
 //
@@ -205,15 +205,21 @@ Layout Finder Notes
 0111 - REPEAT
 0112 - region 1 4th digit the two extra middle segments "<", can ignore
 
-0109 - 4
-0110 - 4 circle
+0209 - 4
+0210 - 4 circle
 
+0309 - 3
+0310 - 3 circle
 0311 - PGM
 0312 - r1 DP between 2 & 3rd digit
 
+0409 - 2
+0410 - 2 circle
 0411 - SHUFFLE
 0412 - "-" before r1 2st digit
 
+0509 - 1
+0510 - 1 circle
 0511 - FADE
 
 0608 - DISC

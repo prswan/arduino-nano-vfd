@@ -25,9 +25,171 @@
 #include "NumberList.h"
 
 
-// Correlated setting for number of segments in the segment group.
-static const UINT8 s_numGrids    = ARRAYSIZE(SegmentGroupNumberList::grid);
-static const UINT8 s_numSegments = ARRAYSIZE(SegmentGroupNumberList::grid[0].list);
+//
+// Which of the pins for a number list entry to use.
+//
+typedef enum _NumberListPin
+{
+    NumberListPinValue,
+    NumberListPinHighlight,
+    NumberListPinMarker
+
+} NumberListPin;
+
+
+static const SegmentGroupNumberList* getNumberList(
+    Vfd  *vfd,
+    UINT8 regionId,
+    UINT8 instance
+)
+{
+    UINT8 numEntriesSegmentGroupNumberList;
+    const SegmentGroupNumberList *p_segmentGroupNumberList;
+
+    bool success = vfd->layout->getSegmentGroupNumberList(
+        regionId,
+        &p_segmentGroupNumberList,
+        &numEntriesSegmentGroupNumberList);
+
+    if (!success || (instance >= numEntriesSegmentGroupNumberList))
+    {
+        return NULL;
+    }
+
+    return &p_segmentGroupNumberList[instance];
+}
+
+static UINT8 readPinS(
+    const NumberListEntry *p_entry,
+    NumberListPin          which
+)
+{
+    switch (which)
+    {
+        case NumberListPinHighlight:
+            return pgm_read_byte_near(&p_entry->highlightPinS);
+        case NumberListPinMarker:
+            return pgm_read_byte_near(&p_entry->markerPinS);
+        default:
+            return pgm_read_byte_near(&p_entry->valuePinS);
+    }
+}
+
+//
+// Set all the "which" pins on grid pinG, for the entries from "first" onwards,
+// with as few setSegments calls as possible.
+// Values are set per number & displayTo. Highlights & markers are cleared.
+//
+static bool setGridPins(
+    Vfd                   *vfd,
+    const NumberListEntry *p_entries,
+    UINT8                  numListLen,
+    UINT8                  first,
+    UINT8                  pinG,
+    NumberListPin          which,
+    bool                   displayTo,
+    UINT8                  number
+)
+{
+    SegmentState segState[NumberList::s_maxLength];
+    UINT8 numSegs = 0;
+
+    for (UINT8 i = first ; i < numListLen ; i++)
+    {
+        if (pgm_read_byte_near(&p_entries[i].pinG) != pinG)
+        {
+            continue;
+        }
+
+        UINT8 pinS = readPinS(&p_entries[i], which);
+
+        if (pinS == 0)
+        {
+            continue;
+        }
+
+        // Entries are in number order, entries[0] is number 1.
+        UINT8 value = i + 1;
+        bool  on    = false;
+
+        if ((which == NumberListPinValue) && (number > 0))
+        {
+            on = (value == number) || (displayTo && (value < number));
+        }
+
+        segState[numSegs].pinS = pinS;
+        segState[numSegs].on   = on;
+        numSegs++;
+
+        // Flush if full, a list longer than s_maxLength all on one grid.
+        if (numSegs == ARRAYSIZE(segState))
+        {
+            if (!vfd->display->setSegments(pinG, segState, numSegs))
+            {
+                return false;
+            }
+
+            numSegs = 0;
+        }
+    }
+
+    if (numSegs == 0)
+    {
+        return true;
+    }
+
+    return vfd->display->setSegments(pinG, segState, numSegs);
+}
+
+//
+// Common implementation of setHighlight & setMarker.
+//
+static bool setNumberPin(
+    Vfd          *vfd,
+    UINT8         regionId,
+    UINT8         instance,
+    UINT8         number,
+    bool          on,
+    NumberListPin which
+)
+{
+    const SegmentGroupNumberList *p_seg = getNumberList(vfd, regionId, instance);
+
+    if (p_seg == NULL)
+    {
+        return false;
+    }
+
+    bool supported = (which == NumberListPinHighlight) ?
+                     (bool) pgm_read_byte_near(&p_seg->highlights) :
+                     (bool) pgm_read_byte_near(&p_seg->markers);
+
+    if (!supported)
+    {
+        return false;
+    }
+
+    // Out of range is ignored
+    if ((number == 0) || (number > pgm_read_byte_near(&p_seg->numListLen)))
+    {
+        return true;
+    }
+
+    const NumberListEntry *p_entries = (const NumberListEntry *) pgm_read_ptr_near(&p_seg->entries);
+    const NumberListEntry *p_entry   = &p_entries[number - 1];
+
+    SegmentState segState;
+
+    segState.pinS = readPinS(p_entry, which);
+    segState.on   = on;
+
+    if (segState.pinS == 0)
+    {
+        return true;
+    }
+
+    return vfd->display->setSegments(pgm_read_byte_near(&p_entry->pinG), &segState, 1);
+}
 
 
 bool NumberList::set(
@@ -38,61 +200,53 @@ bool NumberList::set(
     UINT8 number
 )
 {
-    UINT8 numEntriesSegmentGroupNumberList;
-    const SegmentGroupNumberList *p_segmentGroupNumberList;
-    bool success;
+    const SegmentGroupNumberList *p_seg = getNumberList(vfd, regionId, instance);
 
-    success = vfd->layout->getSegmentGroupNumberList(
-        regionId,
-        &p_segmentGroupNumberList,
-        &numEntriesSegmentGroupNumberList);
-
-    if (!success || (instance >= numEntriesSegmentGroupNumberList))
+    if (p_seg == NULL)
     {
         return false;
     }
 
-    SegmentGroupNumberList *p_seg = (SegmentGroupNumberList *) &p_segmentGroupNumberList[instance];
+    UINT8 numListLen = pgm_read_byte_near(&p_seg->numListLen);
+    bool  highlights = (bool) pgm_read_byte_near(&p_seg->highlights);
+    bool  markers    = (bool) pgm_read_byte_near(&p_seg->markers);
 
-    for (UINT8 g = 0 ; g < s_numGrids ; g++)
+    const NumberListEntry *p_entries = (const NumberListEntry *) pgm_read_ptr_near(&p_seg->entries);
+
+    bool success = true;
+
+    // Update each grid once, at the first entry that uses it.
+    for (UINT8 i = 0 ; i < numListLen ; i++)
     {
-        UINT8 pinG = pgm_read_byte_near(&p_seg->grid[g].pinG);
+        UINT8 pinG = pgm_read_byte_near(&p_entries[i].pinG);
+        bool  done = false;
 
-        if (pinG == 0)
+        for (UINT8 j = 0 ; j < i ; j++)
         {
-            break;
-        }
-
-        SegmentState segState[s_numSegments];
-        UINT8 numSegs = s_numSegments;
-
-        for (UINT8 s = 0 ; s < numSegs ; s++)
-        {
-            UINT8 value = pgm_read_byte_near(&p_seg->grid[g].list[s].value);
-
-            segState[s].pinS = pgm_read_byte_near(&p_seg->grid[g].list[s].pinS);
-            segState[s].on = false;
-
-            if (segState[s].pinS == 0)
+            if (pgm_read_byte_near(&p_entries[j].pinG) == pinG)
             {
-                numSegs = s;
+                done = true;
                 break;
             }
-
-            if (number > 0)
-            {
-                if (value == number)
-                {
-                    segState[s].on = true;
-                }
-                else if (displayTo && (value < number))
-                {
-                    segState[s].on = true;
-                }
-            }
         }
 
-        success = vfd->display->setSegments(pinG, segState, numSegs);
+        if (done)
+        {
+            continue;
+        }
+
+        success = setGridPins(vfd, p_entries, numListLen, i, pinG, NumberListPinValue, displayTo, number);
+
+        // Clear all the highlights & markers
+        if (success && highlights)
+        {
+            success = setGridPins(vfd, p_entries, numListLen, i, pinG, NumberListPinHighlight, false, 0);
+        }
+
+        if (success && markers)
+        {
+            success = setGridPins(vfd, p_entries, numListLen, i, pinG, NumberListPinMarker, false, 0);
+        }
 
         if (!success)
         {
@@ -101,4 +255,26 @@ bool NumberList::set(
     }
 
     return success;
+};
+
+bool NumberList::setHighlight(
+    Vfd  *vfd,
+    UINT8 regionId,
+    UINT8 instance,
+    UINT8 number,
+    bool  on
+)
+{
+    return setNumberPin(vfd, regionId, instance, number, on, NumberListPinHighlight);
+};
+
+bool NumberList::setMarker(
+    Vfd  *vfd,
+    UINT8 regionId,
+    UINT8 instance,
+    UINT8 number,
+    bool  on
+)
+{
+    return setNumberPin(vfd, regionId, instance, number, on, NumberListPinMarker);
 };

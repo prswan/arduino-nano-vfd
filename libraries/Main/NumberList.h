@@ -39,15 +39,23 @@ public:
     ~NumberList() {};
 
     //
-    // Set the number from the origin
+    // The longest number list on any display at the time of writing (1 to 20).
+    // Used by apps that blindly walk number lists. Each display's actual
+    // length is SegmentGroupNumberList.numListLen.
+    //
+    static const UINT8 s_maxLength = 20;
+
+    //
+    // Set the number from the origin.
+    // All existing highlights and markers are cleared.
     //
     // "displayTo"
     // - true  - Display all numbers up to and including the specified number.
     // - false - Display only the number specified. 
     //
     // "number" - the number to display with 0 being all off.
-    // If len exceeds the number list, the remainder is ignored.
-    // The maximum known length is set by SegmentGroupNumberList.num[].
+    // If number exceeds the number list, the remainder is ignored.
+    // The length is set by SegmentGroupNumberList.numListLen.
     //
     // returns false if the region or instance does not exist.
     //  
@@ -57,6 +65,42 @@ public:
         UINT8 instance,
         bool  displayTo,
         UINT8 number
+    );
+
+    //
+    // Set the number highlight
+    //
+    // "number" - the number highlight to display.
+    // If number exceeds the number list, the command is ignored.
+    // The length is set by SegmentGroupNumberList.numListLen.
+    //
+    // returns false if the region, instance does not exist, or highlights
+    // are not supported.
+    //
+    static bool setHighlight(
+        Vfd  *vfd,
+        UINT8 regionId,
+        UINT8 instance,
+        UINT8 number,
+        bool  on
+    );
+
+    //
+    // Set a number marker
+    //
+    // "number" - the number marker to display.
+    // If number exceeds the number list, the command is ignored.
+    // The length is set by SegmentGroupNumberList.numListLen.
+    //
+    // returns false if the region, instance does not exist, or markers
+    // are not supported.
+    //
+    static bool setMarker(
+        Vfd  *vfd,
+        UINT8 regionId,
+        UINT8 instance,
+        UINT8 number,
+        bool  on
     );
 
 };

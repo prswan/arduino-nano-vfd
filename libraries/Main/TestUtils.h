@@ -181,6 +181,14 @@ class TestBar
 //
 // Walk the number list encoding
 //
+typedef enum _TestNumberListPhase
+{
+    TestNumberListPhaseValue,
+    TestNumberListPhaseHighlight,
+    TestNumberListPhaseMarker
+
+} TestNumberListPhase;
+
 class TestNumberList
 {
     public:
@@ -189,15 +197,17 @@ class TestNumberList
             Controller* controller
         );
 
-        // Each press increments to the next character
+        // Each press increments to the next value, then walks the
+        // highlights & markers if the number list supports them.
         static void onNextShortPress(
             Controller* controller
         );
 
     private:
 
-        static UINT8 s_currentNumber;
-        static bool  s_displayAllTo;
+        static UINT8               s_currentNumber;
+        static bool                s_displayAllTo;
+        static TestNumberListPhase s_phase;
 };
 
 //

@@ -218,7 +218,7 @@ void Demo::runNumberList(
     // If this is the first call, increment the index
     if (dispIndex == 0)
     {
-        if (++s_currentNumber >= (ARRAYSIZE(SegmentGroupNumberList::grid[0].list) + 2))
+        if (++s_currentNumber >= (NumberList::s_maxLength + 2))
         {
             s_currentNumber = 0;
             s_displayAllTo = !s_displayAllTo;
@@ -227,8 +227,19 @@ void Demo::runNumberList(
 
     NumberList::set(vfd, 0, 0, s_displayAllTo,  s_currentNumber);
 
-    UINT8 reverseCurNum = ARRAYSIZE(SegmentGroupNumberList::grid[0].list) - s_currentNumber;
+    UINT8 reverseCurNum = NumberList::s_maxLength - s_currentNumber;
     NumberList::set(vfd, 1, 0, !s_displayAllTo, reverseCurNum); // reverse
+
+    // Blindly set a random highlight & marker after the set (which clears them).
+    // These are ignored if the number list doesn't support them or the number
+    // is beyond the end of the list.
+    UINT8 maxNumber = NumberList::s_maxLength;
+
+    for (UINT8 region = 0 ; region < 2 ; region++)
+    {
+        NumberList::setHighlight(vfd, region, 0, (UINT8) ((rndNum >> (region * 16))     % maxNumber) + 1, true);
+        NumberList::setMarker   (vfd, region, 0, (UINT8) ((rndNum >> (region * 16 + 8)) % maxNumber) + 1, true);
+    }
 };
 
 void Demo::runSymbols(

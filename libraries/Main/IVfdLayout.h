@@ -256,26 +256,40 @@ typedef struct _SegmentGroupBar
 //  - false - The numbers increment col first, left-to-right.
 // false in the example above.
 //
-// "grid"
-//  - Array of grids containing an array "list" of number value
-//    and segement pin pairs for the number list.
+// "highlights"
+//  - true  - Every number has a highlight, usually a box or circle.
+//  - false - There are no highlights on numbers
 //
+// "markers"
+//  - true  - Every number has a marker, usually an arrow.
+//  - false - There are no markers on numbers.
+//
+// "entries"
+//  - PROGMEM array of numListLen NumberListEntry, in number order,
+//    i.e. entries[0] is number 1, entries[1] is number 2 etc.
+//
+// The entries are kept in a separate variable length array so that only
+// the numbers a display actually has use Flash.
+//
+typedef struct _NumberListEntry
+{
+    UINT8 pinG;
+    UINT8 valuePinS;
+    UINT8 highlightPinS;  // 0 when not supported
+    UINT8 markerPinS;     // 0 when not supported
+
+} NumberListEntry;
+
 typedef struct _SegmentGroupNumberList
 {
     UINT8 numListLen;
     UINT8 numCols;
     UINT8 numRows;
     bool  topToBottom;
+    bool  highlights;
+    bool  markers;
 
-    struct {
-        UINT8 pinG;
-
-        struct {
-            UINT8 value;
-            UINT8 pinS;
-        } list[20];
-
-    } grid[5];
+    const NumberListEntry *entries;
 
 } SegmentGroupNumberList;
 

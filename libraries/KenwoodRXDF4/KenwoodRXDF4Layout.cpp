@@ -65,9 +65,7 @@ static const Region s_region[] PROGMEM =
 };
 
 //
-// Number list region 0 is enclosed in circles with down arrows above the numbers.
-// TODO: Number-list highlight support is missing. Add the circle and down-arrow
-//       highlights as symbol instances 0, 1, and 2.
+// The number list region 0 circles and down arrows are NumberList highlights & markers.
 //
 // The symbol table is in approximate row order, left to right and top to bottom.
 static const SegmentGroupSymbol s_segmentGroupSymbol[] PROGMEM =
@@ -79,18 +77,12 @@ static const SegmentGroupSymbol s_segmentGroupSymbol[] PROGMEM =
     {SymPause,              0,        2,    36},
     {SymText_DISC,          0,        3,    34},
     {SymText_ALL,           0,        3,    35},
-    {SymArrowHeadDown,      0,        4,    35}, // TODO: NumberList marker
-    {SymArrowHeadDown,      1,        5,    35}, // TODO: NumberList marker
-    {SymArrowHeadDown,      2,        5,    34}, // TODO: NumberList marker
     {SymText_A_B,           0,        6,    35},
     {SymBox,                0,        6,    36},
     {SymBox,                1,        6,    34},
     {SymText_LLC,           0,        7,    36},
 
     {SymText_REPEAT,        0,        3,    32}, // row 2
-    {SymCircle,             0,        4,    36}, // TODO: NumberList highlight
-    {SymCircle,             1,        5,    36}, // TODO: NumberList highlight
-    {SymCircle,             2,        5,    37}, // TODO: NumberList highlight
     {SymText_ECHO,          0,        7,    37},
 
     {SymText_SURROUND,      0,        1,    35}, // row 3
@@ -171,36 +163,55 @@ static const SegmentGroupBar s_segmentGroupBar1[] PROGMEM =
 };
 
 //
-// The three circled preset values are on grids 4, 5, and 6.
+// The three preset values are on grids 4 and 5.
+// Each has a highlight circle and a down arrow marker above it.
 //
+static const NumberListEntry s_numberListEntries0[] PROGMEM =
+{
+//   pinG, value, highlight, marker
+    {   4,    39,        36,     35}, // 1
+    {   5,    38,        36,     35}, // 2
+    {   5,    39,        37,     34}, // 3
+};
+
 static const SegmentGroupNumberList s_segmentGroupNumberList0[] PROGMEM =
 {
-    { // numListLen, numCols, numRows, topToBottom
-                  3,       3,       1,       false,
-        {
-            // [] {pinG,{value,pinS},...}
-            { 4, {{1,39}}},
-            { 5, {{2,38}}},
-            { 5, {{3,39}}}
-        }
-    }
+    // numListLen, numCols, numRows, topToBottom, highlights, markers, entries
+    {           3,       3,       1,       false,       true,    true, s_numberListEntries0}
 };
 
 //
 // The 1-20 number list is laid out in rows, increasing from left to right.
 //
+static const NumberListEntry s_numberListEntries1[] PROGMEM =
+{
+//   pinG, value, highlight, marker
+    {   8,    34,         0,      0}, //  1
+    {   8,    35,         0,      0}, //  2
+    {   8,    36,         0,      0}, //  3
+    {   8,    27,         0,      0}, //  4
+    {   8,    23,         0,      0}, //  5
+    {   8,    37,         0,      0}, //  6
+    {   8,    38,         0,      0}, //  7
+    {   8,    39,         0,      0}, //  8
+    {   8,    26,         0,      0}, //  9
+    {   8,    22,         0,      0}, // 10
+    {   8,    40,         0,      0}, // 11
+    {   8,    33,         0,      0}, // 12
+    {   8,    32,         0,      0}, // 13
+    {   8,    25,         0,      0}, // 14
+    {   8,    21,         0,      0}, // 15
+    {   8,    31,         0,      0}, // 16
+    {   8,    30,         0,      0}, // 17
+    {   8,    28,         0,      0}, // 18
+    {   8,    24,         0,      0}, // 19
+    {   8,    20,         0,      0}, // 20
+};
+
 static const SegmentGroupNumberList s_segmentGroupNumberList1[] PROGMEM =
 {
-    { // numListLen, numCols, numRows, topToBottom
-                 20,       5,       4,       false,
-        {
-            // [] {pinG,{value,pinS},...}
-            { 8, {{ 1,34},{ 2,35},{ 3,36},{ 4,27},{ 5,23},
-                  { 6,37},{ 7,38},{ 8,39},{ 9,26},{10,22},
-                  {11,40},{12,33},{13,32},{14,25},{15,21},
-                  {16,31},{17,30},{18,28},{19,24},{20,20}}}
-        }
-    }
+    // numListLen, numCols, numRows, topToBottom, highlights, markers, entries
+    {          20,       5,       4,       false,      false,   false, s_numberListEntries1}
 };
 
 //

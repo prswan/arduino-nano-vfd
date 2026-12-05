@@ -321,8 +321,9 @@ void TestBar::run(
 };
 
 
-UINT8 TestNumberList::s_currentNumber;
-bool  TestNumberList::s_displayAllTo;
+UINT8               TestNumberList::s_currentNumber;
+bool                TestNumberList::s_displayAllTo;
+TestNumberListPhase TestNumberList::s_phase;
 
 void TestNumberList::onSelect(
     Controller* controller
@@ -332,20 +333,79 @@ void TestNumberList::onSelect(
 
     s_currentNumber = 0;
     s_displayAllTo = false;
+    s_phase = TestNumberListPhaseValue;
 };
 
+//
+// Each press steps through:
+// - "nn 1" - single values 0..21 (past the end to check it's ignored)
+// - "nn A" - display all values to 0..21
+// - "nn H" - single highlight 1..20, if supported
+// - "nn M" - single marker 1..20, if supported
+//
 void TestNumberList::onNextShortPress(
     Controller* controller
 )
 {
-    controller->stdOut->printf("\r%2.2d %c", s_currentNumber, (s_displayAllTo ? 'A' : '1'));
+    static const UINT8 maxNumber = NumberList::s_maxLength;
 
-    NumberList::set(controller->uutVfd, 0, 0, s_displayAllTo, s_currentNumber);
+    Vfd* uutVfd = controller->uutVfd;
 
-    if (++s_currentNumber >= (ARRAYSIZE(SegmentGroupNumberList::grid[0].list) + 2))
+    // Loop so that unsupported highlight & marker phases are skipped in one press
+    for (;;)
     {
-        s_currentNumber = 0;
-        s_displayAllTo = !s_displayAllTo;
+        if (s_phase == TestNumberListPhaseValue)
+        {
+            controller->stdOut->printf("\r%2.2d %c", s_currentNumber, (s_displayAllTo ? 'A' : '1'));
+
+            NumberList::set(uutVfd, 0, 0, s_displayAllTo, s_currentNumber);
+
+            if (++s_currentNumber >= (maxNumber + 2))
+            {
+                s_currentNumber = 0;
+
+                if (s_displayAllTo)
+                {
+                    s_displayAllTo = false;
+                    s_currentNumber = 1;
+                    s_phase = TestNumberListPhaseHighlight;
+                }
+                else
+                {
+                    s_displayAllTo = true;
+                }
+            }
+
+            return;
+        }
+
+        bool isHighlight = (s_phase == TestNumberListPhaseHighlight);
+
+        // Clear the values, highlights & markers then set the one being tested.
+        NumberList::set(uutVfd, 0, 0, false, 0);
+
+        bool supported = isHighlight ?
+                         NumberList::setHighlight(uutVfd, 0, 0, s_currentNumber, true) :
+                         NumberList::setMarker(uutVfd, 0, 0, s_currentNumber, true);
+
+        bool lastNumber = (s_currentNumber >= maxNumber);
+
+        if (supported)
+        {
+            controller->stdOut->printf("\r%2.2d %c", s_currentNumber, (isHighlight ? 'H' : 'M'));
+            s_currentNumber++;
+        }
+
+        if (!supported || lastNumber)
+        {
+            s_currentNumber = isHighlight ? 1 : 0;
+            s_phase = isHighlight ? TestNumberListPhaseMarker : TestNumberListPhaseValue;
+        }
+
+        if (supported)
+        {
+            return;
+        }
     }
 };
 

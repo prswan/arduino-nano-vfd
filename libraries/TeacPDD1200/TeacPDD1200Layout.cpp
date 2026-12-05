@@ -112,17 +112,36 @@ static const SegmentGroup7Seg s_segmentGroup7Seg1[] PROGMEM =
     { 7, { 5,  7, 10, 11,  9,  6,  8}},
 };
 
+// Numbers 1 to 20 spread across grids 2, 8 & 9.
+static const NumberListEntry s_numberListEntries[] PROGMEM =
+{
+//   pinG, value, highlight, marker
+    {   8,     8,         0,      0}, //  1
+    {   8,     4,         0,      0}, //  2
+    {   9,     8,         0,      0}, //  3
+    {   9,     4,         0,      0}, //  4
+    {   2,     4,         0,      0}, //  5
+    {   8,     7,         0,      0}, //  6
+    {   8,     3,         0,      0}, //  7
+    {   9,     7,         0,      0}, //  8
+    {   9,     3,         0,      0}, //  9
+    {   2,     3,         0,      0}, // 10
+    {   8,     6,         0,      0}, // 11
+    {   8,     2,         0,      0}, // 12
+    {   9,     6,         0,      0}, // 13
+    {   9,     2,         0,      0}, // 14
+    {   2,     2,         0,      0}, // 15
+    {   8,     5,         0,      0}, // 16
+    {   8,     1,         0,      0}, // 17
+    {   9,     5,         0,      0}, // 18
+    {   9,     1,         0,      0}, // 19
+    {   2,     1,         0,      0}, // 20
+};
+
 static const SegmentGroupNumberList s_segmentGroupNumberList[] PROGMEM =
 {
-    { // numListLen, numCols, numRows, topToBottom
-                 20,       5,       4,       false,
-        {
-            // [] {pinG,{value,pinS},{value,pinS},...}
-            { 2, {{20, 1},{15, 2},{10, 3},{ 5, 4}}},                                 // grid[0]
-            { 8, {{17, 1},{12, 2},{ 7, 3},{ 2, 4},{16, 5},{11, 6},{ 6, 7},{ 1, 8}}}, // grid[1]
-            { 9, {{19, 1},{14, 2},{ 9, 3},{ 4, 4},{18, 5},{13, 6},{ 8, 7},{ 3, 8}}}  // grid[2]
-        }
-    }
+    // numListLen, numCols, numRows, topToBottom, highlights, markers, entries
+    {          20,       5,       4,       false,      false,   false, s_numberListEntries}
 };
 
 void TeacPDD1200Layout::getProperties(

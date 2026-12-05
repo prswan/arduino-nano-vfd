@@ -94,3 +94,12 @@ An AHT10 Temperature and humidity sensor is attached to the Arduino NANO I2C bus
 4) Update the CTR20260701 ino to configure the temperature display as TEAC region 0, 2 whole, 0 decimal, no C symbol and humidity as TEAC region 1, no percent character and no percent symbol.
 Ask clarifying questions if there is ambiguity in the prompt or comment specification in Controller.h
 * Claude Code Opus 5.5 Medium, with some corrections.
+
+The "SegmentGroupNumberList" definition has been extended to add support for highlights and markers, as used on the CDP-C305 and RXD-F4 as indicated in the staged struct comments.
+1) Update the project to support the new structure definition, adopting "valuePinS" for value.
+2) Remove the relevant TODOs in C305 & F4, remove any highlight/marker Symbol definitions and implement highlights & markers as applicable on the displays using NumberList.
+3) Implement the two new API's in the NumberList for setting or clearing highlights and markers, and the clear when a number list is set.
+4) Extend the LIST TestUtil to walk through values, highlights and markers if supported. A try of setHighlight/setMarker returning false can be used to skip.
+5) Extend the DEMO to also randomly blind set a highlight & marker.
+Ask clarifying questions if there is ambiguity in the prompt or comment specification.
+* Claude Code Opus 5.5 Medium

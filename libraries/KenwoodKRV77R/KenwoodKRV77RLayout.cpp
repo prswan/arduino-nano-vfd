@@ -176,15 +176,18 @@ static const SegmentGroup7Seg s_segmentGroup7Seg2[] PROGMEM =
 // There are numbers 1,2,3 that's useful to represent as a number list to allow
 // this display to have a complete set of all elements for testing.
 //
+static const NumberListEntry s_numberListEntries[] PROGMEM =
+{
+//   pinG, value, highlight, marker
+    {   9,    17,         0,      0}, // 1
+    {   9,    18,         0,      0}, // 2
+    {   9,    19,         0,      0}, // 3
+};
+
 static const SegmentGroupNumberList s_segmentGroupNumberList[] PROGMEM =
 {
-    { // numListLen, numCols, numRows, topToBottom
-                  3,       3,       1,       false,
-        {
-            // [] {pinG,{value,pinS},{value,pinS},...}
-            { 9, {{ 1,17},{ 2,18},{ 3,19}}}  // grid[0]
-        }
-    }
+    // numListLen, numCols, numRows, topToBottom, highlights, markers, entries
+    {           3,       3,       1,       false,      false,   false, s_numberListEntries}
 };
 
 
