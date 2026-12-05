@@ -87,3 +87,10 @@ An AHT10 Temperature and humidity sensor is attached to the Arduino NANO I2C bus
 1) Write an "AHT10Driver" using the built in Arduino library I2C support in non-interrupt (polling) mode to return the temperature in Centegrade and %RH. The I2C interface can be lightly code abstracted in a I2C wrapper for the AHT10Driver to use. If possible, no response from the device should timeout after 10s & return a failure indication. Stop and explain if this is not possible.
 2) Write a TestUtils p_appEngineMenu application "AHT10" that OnNextShortPress reads and outputs the values to the StdOut VFD in the decimal form "00C 00RH" or "FAIL" if the I2C transaction failed/timed out.
 * Claude Code Opus 5.5 Medium
+
+1) Convert all the display strings used in the project, e.g. p_appEngineMenu.description, from mixed case to upper case (e.g. convert "Demo" to "DEMO").
+2) Add support for the lower case characters "b,c,d,h,n,o,r,t,u" as defined on https://en.wikipedia.org/wiki/Segment_display to the Char7Seg and Char14Seg implementations. Where no upper case encoding is available use the lower encoding, where no lower case is available use upper.
+3) Create a new AppEngine Info app "INFO" (similar to Demo). OnNextShortPress toggles the Info app background run on or off. Info::Run reads the AHT10 temperature & humidity every 10 seconds, displays the result on a display using Controller::temperature and Controller::humidity, as specified by the struct comments. Note that Symbols are not impacted by character printing (no need to turn on at every refresh).
+4) Update the CTR20260701 ino to configure the temperature display as TEAC region 0, 2 whole, 0 decimal, no C symbol and humidity as TEAC region 1, no percent character and no percent symbol.
+Ask clarifying questions if there is ambiguity in the prompt or comment specification in Controller.h
+* Claude Code Opus 5.5 Medium, with some corrections.

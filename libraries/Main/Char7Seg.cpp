@@ -66,19 +66,29 @@ static const SymbolDisplayGroup7Seg s_symbolDisplayGroup7Seg[] PROGMEM =
     {'=',  0, 0, 0, 1, 0, 0, 1},
     {'_',  0, 0, 0, 1, 0, 0, 0},
 // Limited choice for letters, small selection with enough for hex.
+// An exact case match is used first. If there's no encoding for that case,
+// the other case is used (e.g. 'B' prints as 'b', 'a' prints as 'A').
+// Lower case per https://en.wikipedia.org/wiki/Segment_display
     {'A',  1, 1, 1, 0, 1, 1, 1}, // A
     {'b',  0, 0, 1, 1, 1, 1, 1}, // b
     {'C',  1, 0, 0, 1, 1, 1, 0}, // C
+    {'c',  0, 0, 0, 1, 1, 0, 1}, // c
     {'d',  0, 1, 1, 1, 1, 0, 1}, // d
     {'E',  1, 0, 0, 1, 1, 1, 1}, // E
     {'F',  1, 0, 0, 0, 1, 1, 1}, // F
     {'H',  0, 1, 1, 0, 1, 1, 1}, // H
+    {'h',  0, 0, 1, 0, 1, 1, 1}, // h
     {'J',  0, 1, 1, 1, 1, 0, 0}, // J
     {'L',  0, 0, 0, 1, 1, 1, 0}, // L
+    {'n',  0, 0, 1, 0, 1, 0, 1}, // n
     {'O',  1, 1, 1, 1, 1, 1, 0}, // O
+    {'o',  0, 0, 1, 1, 1, 0, 1}, // o
     {'P',  1, 1, 0, 0, 1, 1, 1}, // P
+    {'r',  0, 0, 0, 0, 1, 0, 1}, // r
     {'S',  1, 0, 1, 1, 0, 1, 1}, // S
-    {'U',  0, 1, 1, 1, 1, 1, 0}  // U
+    {'t',  0, 0, 0, 1, 1, 1, 1}, // t
+    {'U',  0, 1, 1, 1, 1, 1, 0}, // U
+    {'u',  0, 0, 1, 1, 1, 0, 0}  // u
 //
 };
 
@@ -128,15 +138,19 @@ bool Char7Seg::print(
     }
     else
     {
-        for (UCHAR x = 0 ; x < ARRAYSIZE(s_symbolDisplayGroup7Seg) ; x++)
+        // Pass 0 - exact match, Pass 1 - fall back to the other case.
+        for (UINT8 pass = 0 ; (pass < 2) && (p_on == NULL) ; pass++)
         {
-            UCHAR value = pgm_read_byte_near(&s_symbolDisplayGroup7Seg[x].value);
-
-            // Limited choice for letters, small selection with enough for hex.
-            if ((ascii == value) || (toupper(ascii) == value) || (tolower(ascii) == value))
+            for (UCHAR x = 0 ; x < ARRAYSIZE(s_symbolDisplayGroup7Seg) ; x++)
             {
-                p_on = &s_symbolDisplayGroup7Seg[x].group;
-                break;
+                UCHAR value = pgm_read_byte_near(&s_symbolDisplayGroup7Seg[x].value);
+
+                if ((ascii == value) ||
+                    ((pass == 1) && ((toupper(ascii) == value) || (tolower(ascii) == value))))
+                {
+                    p_on = &s_symbolDisplayGroup7Seg[x].group;
+                    break;
+                }
             }
         }
     }

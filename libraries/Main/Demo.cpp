@@ -44,7 +44,7 @@ void Demo::onNextShortPress(
     s_runBackground = !s_runBackground;
     s_debug = true;
 
-    controller->stdOut->printf("\f%s", (s_runBackground ? "Background" : "Off"));
+    controller->stdOut->printf("\f%s", (s_runBackground ? "BACKGROUND" : "OFF"));
 };
 
 void Demo::onNextLongPress(

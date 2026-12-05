@@ -145,6 +145,44 @@ void setup() {
 
   controller.uutVfd = &controller.vfd[3][0]; // RXD-F4 UUT
   controller.uutRegionId = 0;
+
+/* 7-seg example
+  // Info temperature, e.g. "25c", on the 3 digit TEAC region 0
+  controller.temperature.vfd = &controller.vfd[1][0]; // PD-D1200
+  controller.temperature.regionId = 0;
+  controller.temperature.useDegreesCharacter = false;
+  controller.temperature.wholeUnits = 2;
+  controller.temperature.decimalUnits = 0;
+  controller.temperature.decimalPointSymbol = SymNone;
+  controller.temperature.decimalPointSymbolInstance = 0;
+  controller.temperature.degreesSymbol = SymNone;
+  controller.temperature.degreesSymbolInstance = 0;
+
+  // Info humidity, e.g. "64rh", on the 4 digit TEAC region 1
+  controller.humidity.vfd = &controller.vfd[1][0]; // PD-D1200
+  controller.humidity.regionId = 1;
+  controller.humidity.usePercentCharacter = false;
+  controller.humidity.percentSymbol = SymNone;
+  controller.humidity.percentSymbolInstance = 0;
+*/
+
+  // Info temperature
+  controller.temperature.vfd = &controller.vfd[2][0]; // Kronos
+  controller.temperature.regionId = 0;
+  controller.temperature.useDegreesCharacter = true;
+  controller.temperature.wholeUnits = 2;
+  controller.temperature.decimalUnits = 1;
+  controller.temperature.decimalPointSymbol = SymNone;
+  controller.temperature.decimalPointSymbolInstance = 0;
+  controller.temperature.degreesSymbol = SymNone;
+  controller.temperature.degreesSymbolInstance = 0;
+
+  // Info humidity
+  controller.humidity.vfd = &controller.vfd[2][0]; // Kronos
+  controller.humidity.regionId = 0;
+  controller.humidity.usePercentCharacter = true;
+  controller.humidity.percentSymbol = SymNone;
+  controller.humidity.percentSymbolInstance = 0;
 }
 
 void loop() {

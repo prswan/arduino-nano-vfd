@@ -84,6 +84,27 @@ static const SymbolDisplayGroup14Seg s_symbolDisplayGroup14Seg[] PROGMEM =
 //
 };
 
+//
+// Lower case letters that have a distinct encoding. Any other lower case
+// letter uses the upper case encoding.
+// Shapes follow the 7-segment lower case forms on
+// https://en.wikipedia.org/wiki/Segment_display with g = g1 + g2 + gc.
+//
+static const SymbolDisplayGroup14Seg s_lowerDisplayGroup14Seg[] PROGMEM =
+{
+//   val,  a  b  c  d  e  f g1 g2  h  i  j  k  l  m gc ac dc
+    {'b',  0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0},
+    {'c',  0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0},
+    {'d',  0, 1, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0},
+    {'h',  0, 0, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0},
+    {'n',  0, 0, 1, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0},
+    {'o',  0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0},
+    {'r',  0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0},
+    {'t',  0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0},
+    {'u',  0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+//
+};
+
 // Numbers don't use the ac & dc corner dots.
 static const DisplayGroup14Seg s_displayGroup14SegNumbers[] PROGMEM =
 {
@@ -157,10 +178,27 @@ bool Char14Seg::print(
 
     const DisplayGroup14Seg *p_on = NULL;
 
-    // Convert all to upper case
+    // Use a lower case encoding if there is one
+    if ((ascii >= 'a') && (ascii <= 'z'))
+    {
+        for (UCHAR x = 0 ; x < ARRAYSIZE(s_lowerDisplayGroup14Seg) ; x++)
+        {
+            if (ascii == pgm_read_byte_near(&s_lowerDisplayGroup14Seg[x].value))
+            {
+                p_on = &s_lowerDisplayGroup14Seg[x].group;
+                break;
+            }
+        }
+    }
+
+    // Otherwise convert all to upper case
     ascii = toupper(ascii);
 
-    if ((ascii >= '0') && (ascii <= '9'))
+    if (p_on != NULL)
+    {
+        // Found above
+    }
+    else if ((ascii >= '0') && (ascii <= '9'))
     {
         UINT8 index = ascii - '0';
         p_on = &s_displayGroup14SegNumbers[index];

@@ -30,6 +30,7 @@
 #include "LayoutFinder.h"
 #include "TestUtils.h"
 #include "Demo.h"
+#include "Info.h"
 
 /* TODO
 
@@ -81,7 +82,7 @@ Step 1
 
    Based on select description display 7 char "AppEngine" and StdOut 11 char. All PROGMEM like the ICT.
    //1234567
-   {"LayFind", LayoutFinderRun, LayoutFinderOnSelect, LayoutFinderOnDeSelect, LayoutFinderOnNextShortPress, LayoutFinderOnNextLongPress }
+   {"LAYFIND", LayoutFinderRun, LayoutFinderOnSelect, LayoutFinderOnDeSelect, LayoutFinderOnNextShortPress, LayoutFinderOnNextLongPress }
 
    What we have so far (should be 7-seg compat unique still for first letter or two): 
    - "LAYFIND","SEG ON","PIN ON","PERF","ALPHA","BAR","SYM","NUMLIST","FREE"
@@ -93,19 +94,20 @@ Step 1
 static const AppEngineMenu p_appEngineMenu[] PROGMEM =
 {
 //   "1234567"
-    {"Pin On ", NULL,         PinOn::onSelect,           NULL,                NULL,                              NULL},
-    {"LayFind", NULL,         LayoutFinder::onSelect,    NULL,                LayoutFinder::onNextShortPress,    LayoutFinder::onNextLongPress},
-    {"Seg On ", NULL,         SegOn::onSelect,           NULL,                NULL,                              NULL},
+    {"PIN ON ", NULL,         PinOn::onSelect,           NULL,                NULL,                              NULL},
+    {"LAYFIND", NULL,         LayoutFinder::onSelect,    NULL,                LayoutFinder::onNextShortPress,    LayoutFinder::onNextLongPress},
+    {"SEG ON ", NULL,         SegOn::onSelect,           NULL,                NULL,                              NULL},
     {"ASCII  ", NULL,         TestAscii::onSelect,       NULL,                TestAscii::onNextShortPress,       NULL},
-    {"Symbol ", NULL,         TestSymbol::onSelect,      NULL,                TestSymbol::onNextShortPress,      NULL},
-    {"Bar    ", TestBar::run, TestBar::onSelect,         NULL,                TestBar::onNextShortPress,         TestBar::onNextLongPress},
-    {"List   ", NULL,         TestNumberList::onSelect,  NULL,                TestNumberList::onNextShortPress,  NULL},
-    {"Manu   ", NULL,         Manufacturer::onSelect,    NULL,                Manufacturer::onNextShortPress,    NULL},
-    {"Perf   ", NULL,         Performance::onSelect,     NULL,                Performance::onNextShortPress ,    NULL},
-    {"FreeMem", NULL,         Memory::onSelect,          NULL,                Memory::onNextShortPress ,         NULL},
-    {"EQ Test", TestEQ::Run,  TestEQ::onSelect,          TestEQ::onDeSelect,  TestEQ::onNextShortPress,          NULL},
+    {"SYMBOL ", NULL,         TestSymbol::onSelect,      NULL,                TestSymbol::onNextShortPress,      NULL},
+    {"BAR    ", TestBar::run, TestBar::onSelect,         NULL,                TestBar::onNextShortPress,         TestBar::onNextLongPress},
+    {"LIST   ", NULL,         TestNumberList::onSelect,  NULL,                TestNumberList::onNextShortPress,  NULL},
+    {"MANU   ", NULL,         Manufacturer::onSelect,    NULL,                Manufacturer::onNextShortPress,    NULL},
+    {"PERF   ", NULL,         Performance::onSelect,     NULL,                Performance::onNextShortPress ,    NULL},
+    {"FREEMEM", NULL,         Memory::onSelect,          NULL,                Memory::onNextShortPress ,         NULL},
+    {"EQ TEST", TestEQ::Run,  TestEQ::onSelect,          TestEQ::onDeSelect,  TestEQ::onNextShortPress,          NULL},
     {"AHT10  ", NULL,         TestAHT10::onSelect,       NULL,                TestAHT10::onNextShortPress,       NULL},
-    {"Demo   ", Demo::run,    Demo::onSelect,            NULL,                Demo::onNextShortPress,            Demo::onNextLongPress},
+    {"INFO   ", Info::run,    Info::onSelect,            NULL,                Info::onNextShortPress,            NULL},
+    {"DEMO   ", Demo::run,    Demo::onSelect,            NULL,                Demo::onNextShortPress,            Demo::onNextLongPress},
     {0}
 };
 

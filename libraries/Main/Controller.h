@@ -108,6 +108,70 @@ typedef struct _Controller
     Vfd*   uutVfd;
     UINT8  uutRegionId;
 
+    //
+    // Temperature info display characteristics
+    // - vfd       - NULL == skip displaying temp.
+    // - regionId  - Character region to use.
+    //
+    // - wholeUnits    - 2,3 (e.g. "25c" or " 25c").
+    // - decimalUnits  - 0,1 (e.g. "25c", "25.1c")
+    //
+    // - useDegreesCharacter - true - if there is no Sym, use character 0xB0 & 'c', e.g. "°c"
+    //                         Typically only supported on dot matrix displays
+    //                         false - if there is no Sym, use "c" character alone, e.g. "25c"
+    //
+    // - decimalPointSymbol - SymNone     - add character "." (e.g. print "25.1c")
+    //                        <symbol ID> - Light the symbol (e.g. print "251c")
+    //                        Typically an instance of SymDecimalPoint
+    // - decimalPointSymbolInstance - Instance number of the symbol to light.
+    //
+    // - degreesSymbol      - SymNone     - add character "c" (e.g. print "25c")
+    //                        <symbol ID> - Light the symbol (e.g. Symbol::set & print "25")
+    //                        Typically an instance of SymDegrees or SymDegreesC
+    //                        Very few displays have a symbol, some oven ones do
+    // - degreesSymbolInstance - Instance number of the symbol to light.
+    //
+    struct {
+        Vfd*  vfd;
+        UINT8 regionId;
+        bool  useDegreesCharacter;
+        UINT8 wholeUnits;
+        UINT8 decimalUnits;
+        Sym   decimalPointSymbol;
+        UINT8 decimalPointSymbolInstance;
+        Sym   degreesSymbol;
+        UINT8 degreesSymbolInstance;
+
+    } temperature;
+
+    //
+    // Humidity info display characteristics
+    // - vfd       - NULL == skip displaying humidity.
+    // - regionId  - Character region to use.
+    //
+    // - usePercentCharacter - true - if there is no Sym, use "%" character, e.g. "64%"
+    //                         Typically only supported on dot matrix displays
+    //                         false - if there is no Sym, use "rh" characters, e.g. "64rh"
+    //
+    // - percentSymbol      - SymNone     - add characters "%" or "rh" (e.g. print "64%" or "64rh")
+    //                        <symbol ID> - Light the symbol (e.g. Symbol::set & print "64")
+    //                        Typically an instance of SymPercent
+    //                        Very few displays have a symbol, some oven ones do
+    // - percentSymbolInstance - Instance number of the symbol to light.
+    //
+    // Temperature & humidity can share a display.
+    // If temperature VFD & Region are the same as the humidity VFD & Region,
+    // humidity is follows after temperature e.g. "25c 64rh"
+    //
+    struct {
+        Vfd*  vfd;
+        UINT8 regionId;
+        bool  usePercentCharacter;
+        Sym   percentSymbol;
+        UINT8 percentSymbolInstance;
+
+    } humidity;
+
 } Controller;
 
 #endif

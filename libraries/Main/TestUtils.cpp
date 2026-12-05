@@ -64,7 +64,7 @@ void PinOn::onSelect(
     }
     else
     {
-        controller->stdOut->printf("Unavailable");
+        controller->stdOut->printf("UNAVAILABLE");
     }
 };
 
@@ -116,7 +116,7 @@ void Performance::onNextShortPress(
     }
     else
     {
-        controller->stdOut->printf("Unavailable");
+        controller->stdOut->printf("UNAVAILABLE");
     }
 };
 
@@ -124,7 +124,7 @@ void Memory::onNextShortPress(
     Controller* controller
 )
 {
-    controller->stdOut->printf("\r%4.4d Bytes", freeMemory());
+    controller->stdOut->printf("\r%4.4d BYTES", freeMemory());
 };
 
 
@@ -149,12 +149,19 @@ void TestAscii::onNextShortPress(
 {
     VfdStdOut* stdOut = controller->stdOut;
 
-    if (++s_currentChar >= 127)
+    // Run through to 0xFF so the upper (e.g. HD44780U-A02 5x7) characters can be verified.
+    // Displays without an encoding for a character just leave it blank.
+    if (s_currentChar == 0xFF)
     {
         s_currentChar = 0x20;
     }
+    else
+    {
+        s_currentChar++;
+    }
 
-    stdOut->printf("\r%2.2d %c", s_currentChar, s_currentChar);
+    // Decimal & hex to match the character map, e.g. "176 B0 o" for degrees
+    stdOut->printf("\r%3.3d %2.2X %c", s_currentChar, s_currentChar, s_currentChar);
 
     // Print to all the available displays, up to 16 (8 ports and 2 per port max)
     for (UINT8 disp = 0 ; disp < 16 ; disp++)
@@ -277,7 +284,7 @@ void TestBar::onNextLongPress(
 {
     s_runBackground = !s_runBackground;
 
-    controller->stdOut->printf("\f%s", (s_runBackground ? "Background" : "Off"));
+    controller->stdOut->printf("\f%s", (s_runBackground ? "BACKGROUND" : "OFF"));
 };
 
 void TestBar::run(
@@ -357,12 +364,12 @@ void TestEQ::Run(
 
     static const UINT8 bandNames[XR1091BandCount][7] PROGMEM =
     {
-        "6300Hz",
-        "2500Hz",
-        "1000Hz",
-        " 400Hz",
-        " 160Hz",
-        "  63Hz"
+        "6300HZ",
+        "2500HZ",
+        "1000HZ",
+        " 400HZ",
+        " 160HZ",
+        "  63HZ"
     };
 
     UINT16 value = XR1091::Read(s_currentBand);
