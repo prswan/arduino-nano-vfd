@@ -218,16 +218,18 @@ static const SegmentGroupNumberList s_segmentGroupNumberList1[] PROGMEM =
 // Six 14-segment characters arranged as pairs on grids 4, 5, and 6.
 // The service manual uses different labels for the interior segments:
 // g/m are the split centre bar; h/i/k/n/p/r map to Wiki h/i/j/k/l/m.
+// On each grid, pins 15-28 are the left character and pins 1-14 the right
+// (confirmed on hardware: the original right/left order printed "BACKGR" as "ABKCRG").
 //
 static const SegmentGroup14Seg s_segmentGroup14Seg0[] PROGMEM =
 {
 // pinG, { a,  b,  c,  d,  e,  f, g1, g2,  h,  i,  j,  k,  l,  m}
-    { 4, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  5,  3,  4}},
     { 4, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 19, 17, 18}},
-    { 5, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  5,  3,  4}},
+    { 4, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  5,  3,  4}},
     { 5, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 19, 17, 18}},
-    { 6, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  5,  3,  4}},
-    { 6, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 19, 17, 18}}
+    { 5, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  5,  3,  4}},
+    { 6, {28, 23, 16, 15, 20, 27, 22, 21, 26, 24, 25, 19, 17, 18}},
+    { 6, {14,  9,  2,  1,  6, 13,  8,  7, 12, 10, 11,  5,  3,  4}}
 };
 
 //
