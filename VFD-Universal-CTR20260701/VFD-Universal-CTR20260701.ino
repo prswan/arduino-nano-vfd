@@ -140,13 +140,13 @@ void setup() {
   controller.appEngineVfd = &controller.vfd[0][0]; // 8 digit SA-BT330
   controller.appEngineRegionId = 0;
 
-  controller.stdOutVfd = &controller.vfd[2][0]; // System 55 5x7
+  controller.stdOutVfd = &controller.vfd[0][1]; // 13-digit HD-A2
   controller.stdOutRegionId = 0;
 
-  controller.uutVfd = &controller.vfd[0][1]; // HD-A2 UUT - this has failed, needs hardware investigate.
+  controller.uutVfd = &controller.vfd[1][1]; // XV-M565 UUT
   controller.uutRegionId = 0;
 
-  // 7 or 14-seg example
+  /* 7 or 14-seg example
   // Info temperature, e.g. "25c"
   controller.temperature.vfd = &controller.vfd[3][0]; // RXD-F4 6-digit 14-seg
   controller.temperature.regionId = 0;
@@ -164,8 +164,8 @@ void setup() {
   controller.humidity.usePercentCharacter = false;
   controller.humidity.percentSymbol = SymNone;
   controller.humidity.percentSymbolInstance = 0;
-
-/* 5x7 example
+*/
+  // 5x7 example
   // Info temperature
   controller.temperature.vfd = &controller.vfd[2][0]; // Kronos
   controller.temperature.regionId = 0;
@@ -183,7 +183,7 @@ void setup() {
   controller.humidity.usePercentCharacter = true;
   controller.humidity.percentSymbol = SymNone;
   controller.humidity.percentSymbolInstance = 0;
-*/
+
   // Info spectrum analyzer on the RXD-F4 7 bar EQ, region 0.
   // Bands 63Hz to 6300Hz on bars 1 to 6, bar 7 unused.
   controller.spectrum.vfd = &controller.vfd[3][0]; // RXD-F4
