@@ -28,8 +28,11 @@
 #include "Controller.h"
 
 //
-// Background information display, currently AHT10 temperature & humidity
-// shown as configured by Controller::temperature and Controller::humidity.
+// Background information display, currently:
+// - AHT10 temperature & humidity shown as configured by Controller::temperature
+//   and Controller::humidity, refreshed every 10s.
+// - XR1091 spectrum analyzer shown as configured by Controller::spectrum,
+//   refreshed on every run.
 //
 class Info
 {
@@ -56,13 +59,18 @@ class Info
             bool        on
         );
 
-        // Blank the configured temperature & humidity regions
+        // Blank the configured temperature, humidity & spectrum regions
         static void clear(
             Controller* controller
         );
 
         // Read the sensor and print the result (or dashes on failure)
         static void update(
+            Controller* controller
+        );
+
+        // Read the XR1091 bands and display them as bars
+        static void updateSpectrum(
             Controller* controller
         );
 

@@ -25,6 +25,8 @@
 #include "Info.h"
 #include "AHT10Driver.h"
 #include "Symbol.h"
+#include "Bar.h"
+#include "XR1091.h"
 
 #include <Arduino.h>
 
@@ -206,6 +208,9 @@ void Info::run(
         return;
     }
 
+    // The spectrum refreshes on every run
+    updateSpectrum(controller);
+
     UINT32 nowMs = millis();
 
     if (!s_updateNow && ((nowMs - s_lastUpdateMs) < s_updatePeriodMs))
@@ -270,6 +275,74 @@ void Info::clear(
         controller->stdOut->print(controller->humidity.vfd,
                                   controller->humidity.regionId,
                                   (const UINT8 *) "\f");
+    }
+
+    if (controller->spectrum.vfd != NULL)
+    {
+        UINT8 numInstances;
+        bool  scale;
+        UINT8 len;
+
+        if (Bar::getProperties(controller->spectrum.vfd,
+                               controller->spectrum.regionId,
+                               &numInstances,
+                               &scale,
+                               &len))
+        {
+            for (UINT8 i = 0 ; i < numInstances ; i++)
+            {
+                Bar::set(controller->spectrum.vfd, controller->spectrum.regionId, i, false, 0);
+            }
+        }
+    }
+};
+
+//
+// Bands are shown low to high on bar instances 0 upwards. If there are
+// fewer bars than bands the highest bands are dropped. Any bars beyond
+// the bands are kept off.
+//
+// Readings are scaled linearly from the full 0-1023 ADC range to the bar
+// length. A scale on segment 1 is kept off and the level uses the rest.
+//
+void Info::updateSpectrum(
+    Controller* controller
+)
+{
+    Vfd*  vfd      = controller->spectrum.vfd;
+    UINT8 regionId = controller->spectrum.regionId;
+
+    if (vfd == NULL)
+    {
+        return;
+    }
+
+    UINT8 numInstances;
+    bool  scale;
+    UINT8 len;
+
+    if (!Bar::getProperties(vfd, regionId, &numInstances, &scale, &len))
+    {
+        return;
+    }
+
+    // Bar::set skips segment 1 when the scale is off, leaving len - 1 for the level.
+    UINT8 levelLen = (scale && (len > 0)) ? (len - 1) : len;
+
+    for (UINT8 i = 0 ; i < numInstances ; i++)
+    {
+        UINT8 level = 0;
+
+        if (i < XR1091BandCount)
+        {
+            // The XR1091Band enum runs high (6300Hz) to low (63Hz).
+            XR1091Band band  = (XR1091Band) (XR1091BandCount - 1 - i);
+            UINT16     value = XR1091::Read(band);
+
+            level = (UINT8) (((UINT32) value * levelLen) / 1023);
+        }
+
+        Bar::set(vfd, regionId, i, false, level);
     }
 };
 

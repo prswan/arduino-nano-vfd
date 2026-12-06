@@ -39,6 +39,28 @@ public:
     ~Bar() {};
 
     //
+    // Returns the length of a bar from it's origin, including any scale bar.
+    // All bar instances within a region have the same length & scale setting.
+    // 
+    // "numInstances" - The number of bar instances in the region.
+    //
+    // "scale"
+    // - true  - A scale is included with bar segment 1.
+    // - false - There is no scale mixed into the bar.
+    //
+    // "len" - the length of the bar to set in segments including any scale segment 1
+    //
+    // returns false if the region does not exist.
+    //  
+    static bool getProperties(
+        Vfd   *vfd,
+        UINT8  regionId,
+        UINT8 *numInstances,
+        bool  *scale,
+        UINT8 *len
+    );
+
+    //
     // Set the length of a bar from it's origin.
     //
     // "scale" - control the display of an attached scale, if there is one.

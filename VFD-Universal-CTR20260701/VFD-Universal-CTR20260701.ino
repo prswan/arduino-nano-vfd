@@ -140,15 +140,15 @@ void setup() {
   controller.appEngineVfd = &controller.vfd[0][0]; // 8 digit SA-BT330
   controller.appEngineRegionId = 0;
 
-  controller.stdOutVfd = &controller.vfd[0][1]; // 13 digit HD-A2
+  controller.stdOutVfd = &controller.vfd[2][0]; // System 55 5x7
   controller.stdOutRegionId = 0;
 
-  controller.uutVfd = &controller.vfd[3][0]; // RXD-F4 UUT
+  controller.uutVfd = &controller.vfd[0][1]; // HD-A2 UUT - this has failed, needs hardware investigate.
   controller.uutRegionId = 0;
 
-/* 7-seg example
-  // Info temperature, e.g. "25c", on the 3 digit TEAC region 0
-  controller.temperature.vfd = &controller.vfd[1][0]; // PD-D1200
+  // 7 or 14-seg example
+  // Info temperature, e.g. "25c"
+  controller.temperature.vfd = &controller.vfd[3][0]; // RXD-F4 6-digit 14-seg
   controller.temperature.regionId = 0;
   controller.temperature.useDegreesCharacter = false;
   controller.temperature.wholeUnits = 2;
@@ -158,14 +158,14 @@ void setup() {
   controller.temperature.degreesSymbol = SymNone;
   controller.temperature.degreesSymbolInstance = 0;
 
-  // Info humidity, e.g. "64rh", on the 4 digit TEAC region 1
-  controller.humidity.vfd = &controller.vfd[1][0]; // PD-D1200
+  // Info humidity, e.g. "64rh"
+  controller.humidity.vfd = &controller.vfd[3][0]; // RXD-F4 4 digit 7-seg
   controller.humidity.regionId = 1;
   controller.humidity.usePercentCharacter = false;
   controller.humidity.percentSymbol = SymNone;
   controller.humidity.percentSymbolInstance = 0;
-*/
 
+/* 5x7 example
   // Info temperature
   controller.temperature.vfd = &controller.vfd[2][0]; // Kronos
   controller.temperature.regionId = 0;
@@ -183,6 +183,11 @@ void setup() {
   controller.humidity.usePercentCharacter = true;
   controller.humidity.percentSymbol = SymNone;
   controller.humidity.percentSymbolInstance = 0;
+*/
+  // Info spectrum analyzer on the RXD-F4 7 bar EQ, region 0.
+  // Bands 63Hz to 6300Hz on bars 1 to 6, bar 7 unused.
+  controller.spectrum.vfd = &controller.vfd[3][0]; // RXD-F4
+  controller.spectrum.regionId = 0;
 }
 
 void loop() {

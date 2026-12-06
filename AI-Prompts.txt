@@ -103,3 +103,6 @@ The "SegmentGroupNumberList" definition has been extended to add support for hig
 5) Extend the DEMO to also randomly blind set a highlight & marker.
 Ask clarifying questions if there is ambiguity in the prompt or comment specification.
 * Claude Code Opus 5.5 Medium
+
+Bar & Controller have new APIs defined to support connecting the XR1091 spectrum analyzer EQ inputs to a bar graph output. Update Bar to implement the properties helper and update INFO to enable the background ::run to display the spectrum on the VFD & region specified in the Controller::spectrum field. Update the 701 INO to use the RXD-F4 VFD region 0.
+Ask clarifying questions if there is ambiguity in the prompt or comment specification.

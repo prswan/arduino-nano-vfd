@@ -172,6 +172,22 @@ typedef struct _Controller
 
     } humidity;
 
+    //
+    // Spectrum analyzer info display characteristics.
+    // When enabled (vfd != NULL) the INFO app reads the XR1091 inputs
+    // rescales them to fit within the suplied bar lengths. 
+    // If there aren't enough bar instances for all the bands they are 
+    // skipped. Bands are displayed low band to high band. The refresh rate
+    // is on every ::run call.
+    //
+    // - vfd       - NULL == skip displaying analyzer.
+    // - regionId  - Bar region to use.
+    //
+    struct {
+        Vfd*  vfd;
+        UINT8 regionId;
+    } spectrum;
+
 } Controller;
 
 #endif

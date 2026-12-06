@@ -29,6 +29,44 @@
 static const UINT8 s_numSegments = ARRAYSIZE(SegmentGroupBar::pinS);
 
 
+bool Bar::getProperties(
+    Vfd   *vfd,
+    UINT8  regionId,
+    UINT8 *numInstances,
+    bool  *scale,
+    UINT8 *len
+)
+{
+    UINT8 numEntriesSegmentGroupBar;
+    const SegmentGroupBar *p_segmentGroupBar;
+
+    bool success = vfd->layout->getSegmentGroupBar(
+        regionId,
+        &p_segmentGroupBar,
+        &numEntriesSegmentGroupBar);
+
+    if (!success || (numEntriesSegmentGroupBar == 0))
+    {
+        return false;
+    }
+
+    // All instances in a region are the same so use the first.
+    const SegmentGroupBar *p_seg = &p_segmentGroupBar[0];
+
+    UINT8 numSegs = 0;
+
+    while ((numSegs < s_numSegments) && (pgm_read_byte_near(&p_seg->pinS[numSegs]) != 0))
+    {
+        numSegs++;
+    }
+
+    *numInstances = numEntriesSegmentGroupBar;
+    *scale        = pgm_read_byte_near(&p_seg->seg1Symbol);
+    *len          = numSegs;
+
+    return true;
+};
+
 bool Bar::set(
     Vfd  *vfd,
     UINT8 regionId,
