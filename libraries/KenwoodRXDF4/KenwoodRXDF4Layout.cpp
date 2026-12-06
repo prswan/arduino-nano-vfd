@@ -234,14 +234,16 @@ static const SegmentGroup14Seg s_segmentGroup14Seg0[] PROGMEM =
 
 //
 // Four 7-segment characters arranged as pairs on grids 7 and 8.
+// On each grid, pins 12-18 are the left character and pins 5-11 the right
+// (confirmed on hardware: the original right/left order printed "73rh" as "37hr").
 //
 static const SegmentGroup7Seg s_segmentGroup7Seg1[] PROGMEM =
 {
 // pinG, { a,  b,  c,  d,  e,  f,  g}
-    { 7, {11, 10,  6,  5,  7,  9,  8}},
     { 7, {18, 17, 13, 12, 14, 16, 15}},
-    { 8, {11, 10,  6,  5,  7,  9,  8}},
-    { 8, {18, 17, 13, 12, 14, 16, 15}}
+    { 7, {11, 10,  6,  5,  7,  9,  8}},
+    { 8, {18, 17, 13, 12, 14, 16, 15}},
+    { 8, {11, 10,  6,  5,  7,  9,  8}}
 };
 
 void KenwoodRXDF4Layout::getProperties(
