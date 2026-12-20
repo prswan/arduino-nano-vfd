@@ -1,0 +1,208 @@
+
+Toyota Prius 2001 VFD Pinout
+----------------------------
+
+Table Key
+---------
+ - VFD Pin   - Pin numbering as defined by Toyota PCB silk screen numbering
+ - Top       - A track is connected on the Toyota PCB parts side.
+ - Bottom    - A track is connected on the Toyota PCB solder side.
+ - Universal - Pin number on the Universal VFD V1.20 PCB the VFD pin connects to.
+ - Function  - Universal VFD V1.20 PCB function of that pin (Ax = anode/grid drive, Fx = filament).
+ - Driver Pin - SN75518 IC and output driving that pin on the Universal VFD V1.20 PCB.
+ - 'S' - Signal track connected.
+ - 'F' - Filament track connected.
+ - '51K' - 51KOhm filament center bias resistor.
+
+
+Bottom, 50 drivers
+--------------------------------------------------------------------------
+|  VFD Pin   |    Top    |  Bottom  | Universal  | Function | Driver Pin |
+--------------------------------------------------------------------------
+|     10     |           |          |     75     |   A72    | U3 OUT4    | NC Cut
+|     11     |           |          |     74     |   A71    | U3 OUT29   | NC Cut
+--------------------------------------------------------------------------
+|     13     |           |          |     72     |   A69    | U3 OUT30   | NC Cut
+|     14     |     S     |          |     71     |  (A50)   | U2 OUT9    | Cut, Patch Dst
+|     15     |     S     |          |     70     |  (A49)   | U2 OUT24   | Cut, Patch Dst
+|     16     |     S     |          |     69     |  (A48)   | U2 OUT8    | Cut, Patch Dst
+|     17     |     S     |          |     68     |  (A47)   | U2 OUT25   | Cut, Patch Dst
+|     18     |     S     |          |     67     |   A64    | U2 OUT16   |
+|     19     |     S     |          |     66     |   A63    | U2 OUT17   |
+|     20     |     S     |          |     65     |   A62    | U2 OUT15   |
+|     21     |     S     |          |     64     |   A61    | U2 OUT18   |
+|     22     |     S     |          |     63     |   A60    | U2 OUT14   |
+|     23     |     S     |          |     62     |   A59    | U2 OUT19   |
+|     24     |     S     |          |     61     |   A58    | U2 OUT13   |
+|     25     |     S     |          |     60     |   A57    | U2 OUT20   |
+|     26     |     S     |          |     59     |   A56    | U2 OUT12   |
+|     27     |     S     |          |     58     |   A55    | U2 OUT21   |
+|     28     |     S     |          |     57     |   A54    | U2 OUT11   |
+|     29     |     S     |          |     56     |   A53    | U2 OUT22   |
+|     30     |     S     |          |     55     |   A52    | U2 OUT10   |
+|     31     |     S     |          |     54     |   A51    | U2 OUT23   | 
+--------------------------------------------------------------------------
+                                    |     53     | => Bottom 71 Patch Src
+                                    |     52     | => Bottom 70 Patch Src
+                                    |     51     | => Bottom 69 Patch Src
+                                    |     50     | => Bottom 68 Patch Src
+                                    |     49     |
+                                    |     48     | => Top 73 Patch Src
+                                    |     47     | => Top 72 Patch Src
+                                    |     46     | => Top 71 Patch Src
+--------------------------------------------------------------------------
+|     40     |     S     |          |     45     |   A42    | U2 OUT5    |
+|     41     |           |  51K-1   |     44     |   A41    | U2 OUT28   | Cut, Vbb grid?
+|     42     |           |  51K-1   |     43     |   A40    | U2 OUT4    | Cut, Vbb grid?
+--------------------------------------------------------------------------
+|     44     |           |  51K-2   |     41     |   A38    | U2 OUT3    | Cut, Fil Center Bias Res
+|     45     |           |          |     40     |   A37    | U2 OUT30   | NC Cut
+--------------------------------------------------------------------------
+|     47     |           |          |     38     |   A35    | U2 OUT31   | NC Cut
+|     48     |     S     |          |     37     |   A34    | U2 OUT1    |
+|     49     |     S     |          |     36     |   A33    | U2 OUT32   |
+|     50     |     S     |          |     35     |   A32    | U1 OUT16   |
+|     51     |     S     |          |     34     |   A31    | U1 OUT17   |
+|     52     |     S     |          |     33     |   A30    | U1 OUT15   | 
+|     53     |     S     |          |     32     |   A29    | U1 OUT18   |
+|     54     |     S     |          |     31     |   A28    | U1 OUT14   |
+|     55     |     S     |          |     30     |   A27    | U1 OUT19   |
+|     56     |     S     |          |     29     |   A26    | U1 OUT13   |
+|     57     |     S     |          |     28     |   A25    | U1 OUT20   |
+|     58     |     S     |          |     27     |   A24    | U1 OUT12   |
+|     59     |     S     |          |     26     |   A23    | U1 OUT21   |
+|     60     |     S     |          |     25     |   A22    | U1 OUT11   |
+|     61     |     S     |          |     24     |   A21    | U1 OUT22   |
+|     62     |     S     |          |     23     |   A20    | U1 OUT10   |
+|     63     |     S     |          |     22     |   A19    | U1 OUT23   |
+|     64     |     S     |          |     21     |   A18    | U1 OUT9    |
+|     65     |     S     |          |     20     |   A17    | U1 OUT24   |
+|     66     |     S     |          |     19     |   A16    | U1 OUT8    |
+|     67     |     S     |          |     18     |   A15    | U1 OUT25   |
+|     68     |     S     |          |     17     |   A14    | U1 OUT7    |
+|     69     |     S     |          |     16     |   A13    | U1 OUT26   |
+|     70     |     S     |          |     15     |   A12    | U1 OUT6    |
+|     71     |     S     |          |     14     |   A11    | U1 OUT27   |
+|     72     |     S     |          |     13     |   A10    | U1 OUT5    |
+|     73     |     S     |          |     12     |   A9     | U1 OUT28   |
+|     74     |     S     |          |     11     |   A8     | U1 OUT4    |
+|     75     |     S     |          |     10     |   A7     | U1 OUT29   |
+|     76     |     S     |          |      9     |   A6     | U1 OUT3    |
+|     77     |     S     |          |      8     |   A5     | U1 OUT30   |
+|     78     |     S     |          |      7     |   A4     | U1 OUT2    |
+--------------------------------------------------------------------------
+
+Top, 35 drivers, could take 3 from Bottom?
+--------------------------------------------------------------------------
+|     85     |           |    F     |      1     |   F1-1   |            |
+|     86     |           |    F     |      2     |   F1-2   |            |
+|     87     |           |    F     |      3     |   F1-3   |            |
+|     88     |           |    F     |      4     |   A1     | U1 OUT32   | Fil Cut
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+|     91     |           |    S     |      7     |  (A35)   | U2 OUT31   | Cut, Patch Dst
+|     92     |     S     |          |      8     |  (A36)   | U2 OUT2    | Cut, Patch Dst
+--------------------------------------------------------------------------
+|     94     |     S     |          |     10     |  (A37)   | U2 OUT30   | Cut, Patch Dst
+|     95     |     S     |          |     11     |  (A38)   | U2 OUT3    | Cut, Patch Dst
+|     96     |     S     |          |     12     |  (A39)   | U2 OUT29   | Cut, Patch Dst
+|     97     |     S     |          |     13     |  (A40)   | U2 OUT4    | Cut, Patch Dst
+|     98     |     S     |          |     14     |  (A55)   | U2 OUT21   | Cut, Patch Dst
+|     99     |     S     |          |     15     |  (A56)   | U2 OUT12   | Cut, Patch Dst
+|    100     |     S     |          |     16     |  (A57)   | U2 OUT20   | Cut, Patch Dst
+|    101     |     S     |          |     17     |  (A58)   | U2 OUT13   | Cut, Patch Dst
+|    102     |     S     |          |     18     |  (A59)   | U2 OUT19   | Cut, Patch Dst
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+|    120     |     S     |          |     36     |   A33    | U2 OUT32   |
+|    121     |     S     |          |     37     |   A34    | U2 OUT1    |
+|    122     |           |          |     38     | => Top  7 Patch Src   | NC Cut
+--------------------------------------------------------------------------
+                                    |     39     | => Top  8 Patch Src
+--------------------------------------------------------------------------
+|    124     |           |          |     40     | => Top 10 Patch Src   | NC Cut
+|    125     |           |          |     41     | => Top 11 Patch Src   | NC Cut
+--------------------------------------------------------------------------
+                                    |     42     | => Top 12 Patch Src
+--------------------------------------------------------------------------
+|    127     |           |          |     43     | => Top 13 Patch Src   | NC Cut
+|    128     |     S     |          |     44     |   A41    | U2 OUT28   |
+|    129     |     S     |          |     45     |   A42    | U2 OUT5    |
+|    130     |     S     |          |     46     |   A43    | U2 OUT27   |
+|    131     |           |    S     |     47     |   A44    | U2 OUT6    |
+|    132     |           |    S     |     48     |   A45    | U2 OUT26   | 
+|    133     |           |    S     |     49     |   A46    | U2 OUT7    |
+|    134     |     S     |          |     50     |   A47    | U2 OUT25   |
+|    135     |     S     |          |     51     |   A48    | U2 OUT8    |
+|    136     |     S     |          |     52     |   A49    | U2 OUT24   |
+|    137     |     S     |          |     53     |   A50    | U2 OUT9    |
+|    138     |     S     |          |     54     |   A51    | U2 OUT23   |
+|    139     |     S     |          |     55     |   A52    | U2 OUT10   |
+|    140     |     S     |          |     56     |   A53    | U2 OUT22   |
+|    141     |     S     |          |     57     |   A54    | U2 OUT11   |
+--------------------------------------------------------------------------
+                                    |     58     | => Top 14 Patch Src
+                                    |     59     | => Top 15 Patch Src
+                                    |     60     | => Top 16 Patch Src
+                                    |     61     | => Top 17 Patch Src
+                                    |     62     | => Top 18 Patch Src
+                                    |     63     | => Top 70 Patch Src
+                                    |     64     | => Top 69 Patch Src
+                                    |     65     | => Top 68 Patch Src
+--------------------------------------------------------------------------
+|    150     |     S     |          |     66     |   A63    | U2 OUT17   |
+|    151     |     S     |          |     67     |   A64    | U2 OUT16   |
+|    152     |     S     |          |     68     |  (A62)   | U2 OUT15   | Cut, Patch Dst
+|    153     |     S     |          |     69     |  (A61)   | U2 OUT18   | Cut, Patch Dst
+|    154     |     S     |          |     70     |  (A60)   | U2 OUT14   | Cut, Patch Dst
+|    155     |     S     |          |     71     |  (A43)   | U2 OUT27   | Cut, Patch Dst from Bottom 46
+|    156     |     S     |          |     72     |  (A44)   | U2 OUT6    | Cut, Patch Dst from Bottom 47
+|    157     |     S     |          |     73     |  (A45)   | U2 OUT26   | Cut, Patch Dst from Bottom 48
+--------------------------------------------------------------------------
+--------------------------------------------------------------------------
+|    166     |           |    F     |     82     |   A79    | U3 OUT25   | Fil Cut
+|    167     |           |    F     |     83     |   A80    | U3 OUT8    | Fil Cut
+|    168     |           |    F     |     84     |   A81    | U3 OUT24   | Fil Cut
+--------------------------------------------------------------------------
+
+
+Segment Count
+-------------
+Counted from "Toyota Prius 2001 VFD.jpg". The warning triangle is a glass void, not a segment.
+
+--------------------------------------------------------------------------
+| Area            | Segments                                     | Count |
+--------------------------------------------------------------------------
+| Speed digits    | "1" (2), two 7-segment digits (14)           |   16  |
+| Speed units     | km/h, MPH                                    |    2  |
+| READY           | Text, box & side brackets as one segment     |    1  |
+| Gear selector   | P, R, N, D, B letters (5), boxes (5)         |   10  |
+| Odometer labels | ODO, TRIP, A, B, MILES                       |    5  |
+| Odometer digits | Six 7-segment digits (42), decimal point (1) |   43  |
+| Fuel bar        | 10 blocks, top & bottom end bars (2)         |   12  |
+| Fuel symbols    | F, E, pump, small dash right of the pump     |    4  |
+--------------------------------------------------------------------------
+| Total           |                                              |   93  |
+--------------------------------------------------------------------------
+
+Notes
+-----
+ - READY is counted as one segment because the brackets appear to touch the
+   box. If the text is separate from the box & brackets, the total is 94.
+ - Gear letters & boxes are counted separately because there is a visible gap
+   between them. They could still be joined inside the glass.
+ - There are 85 "S" signals (50 Bottom, 35 Top), 8 fewer than the segments.
+   If the drive is static, some segments must share a pin. Possible sharing
+   (not confirmed):
+
+     Segments counted                                          93
+     Both halves of the "1" on one pin                         -1
+     F, E, pump, dash & both end bars on one pin               -5
+                                                              ---
+                                                               87
+     All five gear boxes on one pin                            -4
+                                                              ---
+                                                               83
+
+ - To confirm, light each "S" signal in turn and note any that light more than
+   one segment, or none (a grid or an unused pin).
